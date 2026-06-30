@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS图形图像处理 题库 - 25数媒期末复习</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;-moz-user-select:text;user-select:text}
+:root{
+--bg:#f4f7fb;--card:#ffffff;--text:#1e2a3a;--muted:#6b7d92;
+--primary:#3b6fa8;--primary-dark:#2a5285;--primary-light:#e8f0f9;
+--accent:#e8a085;--accent-light:#fdf2ed;
+--success:#5b9a6e;--success-light:#edf5ef;
+--danger:#d4655a;--danger-light:#fcebe8;
+--warning:#e8a838;--warning-light:#fdf5e6;
+--border:#dce4ed;--shadow:0 1px 3px rgba(30,50,80,0.08),0 1px 2px rgba(30,50,80,0.06);
+--shadow-lg:0 10px 25px rgba(30,50,80,0.1),0 4px 10px rgba(30,50,80,0.05);
+--radius:14px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+
+/* ===== Hero Background ===== */
+.hero-bg{position:relative;height:280px;overflow:hidden;background:url('assets/bg1.jpg') center/cover no-repeat}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,165,233,0.25) 0%,rgba(14,165,233,0.5) 60%,var(--bg) 100%)}
+.hero-bg-text{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.hero-bg-text h1{font-size:32px;font-weight:800;color:white;text-shadow:0 2px 20px rgba(0,0,0,0.5);margin-bottom:8px}
+.hero-bg-text p{font-size:15px;color:rgba(255,255,255,0.85);text-shadow:0 1px 10px rgba(0,0,0,0.4)}
+
+/* ===== Header ===== */
+.header{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.header-inner{max-width:900px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--primary-dark)}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:800}
+.home-link{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:13px;font-weight:600;transition:all 0.2s}
+.home-link:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-light)}
+.header-stats{display:flex;gap:20px;font-size:13px;color:var(--muted)}
+.header-stat strong{color:var(--primary-dark);font-size:16px}
+
+/* ===== Tabs ===== */
+.tabs{max-width:900px;margin:0 auto;padding:20px 24px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:10px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:2px solid transparent;background:var(--card);color:var(--muted);transition:all 0.2s;box-shadow:var(--shadow)}
+.tab:hover{color:var(--primary-dark);border-color:var(--primary-light)}
+.tab.active{background:var(--primary);color:white;box-shadow:0 4px 12px rgba(59,111,168,0.3)}
+.tab .badge{display:inline-block;margin-left:4px;background:rgba(255,255,255,0.25);padding:1px 7px;border-radius:8px;font-size:11px}
+.tab:not(.active) .badge{background:var(--primary-light);color:var(--primary-dark)}
+
+/* ===== Main ===== */
+.main{max-width:900px;margin:0 auto;padding:20px 24px 60px}
+.panel{display:none}
+.panel.active{display:block;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== Progress Bar ===== */
+.progress-bar{background:var(--card);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px}
+.progress-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-dark));border-radius:4px;transition:width 0.4s cubic-bezier(0.16,1,0.3,1);width:0%}
+.progress-text{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+/* ===== Question Card ===== */
+.q-card{background:var(--card);border-radius:var(--radius);padding:28px 24px;margin-bottom:16px;box-shadow:var(--shadow);animation:fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.q-num{font-size:13px;font-weight:700;color:var(--primary-dark);background:var(--primary-light);padding:3px 12px;border-radius:8px}
+.q-type-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:8px}
+.q-type-tag.single{background:var(--primary-light);color:var(--primary-dark)}
+.q-type-tag.multiple{background:var(--warning-light);color:var(--warning)}
+.q-type-tag.judge{background:var(--success-light);color:var(--success)}
+.q-type-tag.short{background:#ede9fe;color:#7c3aed}
+.q-text{font-size:16px;line-height:1.7;margin-bottom:20px;font-weight:500}
+.q-hint{font-size:12px;color:var(--muted);margin-bottom:12px}
+
+/* ===== Options ===== */
+.options{display:flex;flex-direction:column;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:2px solid var(--border);border-radius:12px;cursor:pointer;transition:all 0.2s;animation:fadeInUp 0.3s backwards;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.option:nth-child(1){animation-delay:0.05s}
+.option:nth-child(2){animation-delay:0.1s}
+.option:nth-child(3){animation-delay:0.15s}
+.option:nth-child(4){animation-delay:0.2s}
+.option:nth-child(5){animation-delay:0.25s}
+.option:not(.disabled):hover{border-color:var(--primary);background:var(--primary-light);transform:translateX(4px)}
+.option-label{width:32px;height:32px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;transition:all 0.2s;color:var(--muted)}
+.option:not(.disabled):hover .option-label{background:var(--primary);color:white}
+.option.selected{border-color:var(--primary);background:var(--primary-light)}
+.option.selected .option-label{background:var(--primary);color:white}
+.option.correct{border-color:var(--success);background:var(--success-light)}
+.option.correct .option-label{background:var(--success);color:white}
+.option.wrong{border-color:var(--danger);background:var(--danger-light)}
+.option.wrong .option-label{background:var(--danger);color:white}
+.option.disabled{cursor:default}
+.option-text{flex:1;font-size:15px;line-height:1.5;padding-top:5px}
+.option-icon{font-size:18px;font-weight:700;align-self:center}
+
+/* ===== Feedback ===== */
+.feedback{margin-top:16px;padding:16px;border-radius:12px;animation:pop 0.4s cubic-bezier(0.16,1,0.3,1)}
+@keyframes pop{0%{transform:scale(0.95);opacity:0}50%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+.feedback.correct{background:var(--success-light);border:1px solid var(--success)}
+.feedback.wrong{background:var(--danger-light);border:1px solid var(--danger)}
+.feedback-title{font-weight:700;font-size:15px;margin-bottom:8px}
+.feedback.correct .feedback-title{color:var(--success)}
+.feedback.wrong .feedback-title{color:var(--danger)}
+.feedback-answer{font-size:14px;color:var(--text);margin-top:4px}
+.feedback-answer strong{color:var(--primary-dark)}
+
+/* ===== Text Question ===== */
+.text-area{width:100%;min-height:120px;padding:14px;border:2px solid var(--border);border-radius:12px;font-size:14px;font-family:inherit;resize:vertical;transition:border 0.2s}
+.text-area:focus{outline:none;border-color:var(--primary)}
+.text-ref{margin-top:16px;padding:16px;background:var(--primary-light);border-radius:12px;border:1px solid var(--primary);max-height:0;overflow:hidden;opacity:0;transition:all 0.4s cubic-bezier(0.16,1,0.3,1)}
+.text-ref.show{max-height:500px;opacity:1;padding:16px}
+.text-ref-title{font-weight:700;color:var(--primary-dark);margin-bottom:8px;font-size:14px}
+.text-ref-content{font-size:14px;line-height:1.7;color:var(--text)}
+
+/* ===== Nav Buttons ===== */
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.nav-btns{display:flex;gap:10px}
+.btn{padding:10px 24px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:white;box-shadow:0 2px 8px rgba(59,111,168,0.3)}
+.btn-primary:not(:disabled):hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:not(:disabled):hover{border-color:var(--primary);color:var(--primary-dark)}
+.btn-success{background:var(--success);color:white}
+.btn-danger{background:var(--danger);color:white}
+.kbd-hints{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);justify-content:center;margin-top:14px}
+.kbd{display:inline-block;padding:2px 7px;background:var(--bg);border:1px solid var(--border);border-radius:5px;font-size:10px;font-weight:700;color:var(--primary-dark)}
+
+/* ===== Answer Card ===== */
+.ac-card{background:linear-gradient(135deg,rgba(255,255,255,0.92),rgba(255,255,255,0.85)),url('assets/deco1.jpg') center/cover no-repeat;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.ac-card h3{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text)}
+.ac-progress{font-size:12px;color:var(--muted);float:right;font-weight:400}
+.ac-groups{display:flex;gap:18px;flex-wrap:wrap}
+.ac-group{flex-shrink:0}
+.ac-group-title{font-size:12px;font-weight:700;color:var(--primary-dark);margin-bottom:8px;padding:3px 10px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ac-group-count{font-size:10px;font-weight:600;color:var(--muted)}
+.ac-grid{display:grid;grid-template-columns:repeat(5,34px);gap:5px}
+.ac-cell{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.15s;border:2px solid var(--border);background:var(--card);color:var(--muted)}
+.ac-cell:hover{transform:scale(1.15);z-index:5}
+.ac-cell.unanswered{background:var(--bg);color:var(--muted)}
+.ac-cell.correct{background:var(--success-light);border-color:var(--success);color:var(--success)}
+.ac-cell.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger)}
+.ac-cell.current{border-color:var(--primary);border-width:3px}
+
+/* ===== Shortcuts ===== */
+.sc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.sc-tab{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:var(--card);border:1px solid var(--border);color:var(--muted);transition:all 0.2s}
+.sc-tab:hover{border-color:var(--primary)}
+.sc-tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sc-card{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow);transition:all 0.2s;animation:fadeInUp 0.3s backwards}
+.sc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.sc-cat{font-size:11px;font-weight:600;color:var(--primary-dark);background:var(--primary-light);padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.sc-name{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.sc-keys{display:flex;gap:4px;flex-wrap:wrap}
+.sc-key{padding:4px 10px;background:var(--bg);border:1px solid var(--border);border-bottom:2px solid var(--border);border-radius:6px;font-size:12px;font-weight:700;color:var(--primary-dark);font-family:monospace}
+
+/* ===== Result Modal ===== */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px);z-index:200;justify-content:center;align-items:center}
+.modal.show{display:flex}
+.modal-box{background:var(--card);border-radius:20px;padding:40px 32px;max-width:400px;width:90%;text-align:center;animation:modalIn 0.35s cubic-bezier(0.16,1,0.3,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+.modal-score{font-size:64px;font-weight:800;margin-bottom:8px}
+.modal-score.pass{color:var(--success)}
+.modal-score.fail{color:var(--danger)}
+.modal-label{font-size:18px;font-weight:700;margin-bottom:24px;color:var(--text)}
+.modal-stats{display:flex;justify-content:center;gap:24px;margin-bottom:28px}
+.modal-stat .num{font-size:24px;font-weight:800}
+.modal-stat .lbl{font-size:12px;color:var(--muted)}
+.modal-actions{display:flex;gap:12px;justify-content:center}
+
+/* ===== Responsive ===== */
+/* Tablet (601px - 900px) */
+@media(max-width:900px) and (min-width:601px){
+.main{max-width:100%;padding:16px 20px 40px}
+.q-text{font-size:15px}
+}
+
+/* Mobile (<=600px) */
+@media(max-width:600px){
+.header-inner{padding:10px 14px}
+.logo{font-size:15px;gap:8px}
+.logo-icon{width:32px;height:32px;font-size:14px}
+.home-link{padding:6px 12px;font-size:12px}
+.header-stats{display:none}
+.tabs{padding:10px 14px 0;gap:6px}
+.tab{padding:8px 12px;font-size:13px}
+.main{padding:12px 14px 40px}
+.q-card{padding:18px 14px}
+.q-text{font-size:15px;line-height:1.6}
+.option{padding:12px 12px;gap:10px}
+.option-label{width:28px;height:28px;font-size:13px}
+.option-text{font-size:14px;line-height:1.5}
+.kbd-hints{display:none}
+.ac-grid{grid-template-columns:repeat(5,30px)}
+.ac-cell{width:30px;height:30px;font-size:11px}
+.sc-grid{grid-template-columns:1fr 1fr}
+.btn{padding:9px 18px;font-size:13px}
+.nav{gap:8px}
+.nav-btns{gap:8px}
+.feedback{padding:14px;font-size:13px}
+.text-area{font-size:14px;padding:12px}
+}
+
+/* Small mobile (<=380px) */
+@media(max-width:380px){
+.header-inner{padding:8px 10px}
+.logo{font-size:13px}
+.logo-icon{width:28px;height:28px;font-size:12px}
+.home-link{padding:5px 10px;font-size:11px}
+.main{padding:10px 10px 30px}
+.q-card{padding:16px 10px}
+.q-text{font-size:14px}
+.option{padding:10px 10px}
+.option-label{width:26px;height:26px;font-size:12px}
+.option-text{font-size:13px}
+.tab{font-size:12px;padding:6px 10px}
+.btn{padding:8px 14px;font-size:12px}
+.ac-grid{grid-template-columns:repeat(5,28px)}
+.ac-cell{width:28px;height:28px;font-size:10px}
+}
+
+/* === Mobile Performance Optimization === */
+@media (max-width: 768px) {
+    * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .option { transition: none !important; }
+    .option, .btn, .ac-cell { animation: none !important; transform: none !important; }
+    .feedback, .q-card { animation: none !important; transform: none !important; }
+    body { -webkit-overflow-scrolling: touch; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-icon">Ps</div>
+            <span>图形图像处理 题库</span>
+        </div>
+        <a href="../index.html" class="home-link">← 回到首页</a>
+        <div class="header-stats">
+            <div class="header-stat"><strong>79</strong> 题目</div>
+            <div class="header-stat"><strong>33</strong> 快捷键</div>
+        </div>
+    </div>
+</div>
+
+<div class="tabs">
+    <div class="tab active" data-tab="quiz" onclick="switchTab('quiz')">答题 <span class="badge" id="quizBadge">79</span></div>
+    <div class="tab" data-tab="shortcuts" onclick="switchTab('shortcuts')">快捷键 <span class="badge">33</span></div>
+</div>
+
+<div class="main">
+    <!-- Quiz Panel -->
+    <div class="panel active" id="panelQuiz">
+        <div class="progress-bar">
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-text" id="progressText">0 / 74</div>
+        </div>
+
+        <div id="questionArea"></div>
+
+        <div class="nav">
+            <div class="nav-btns">
+                <button class="btn btn-secondary" id="btnPrev" onclick="prevQuestion()">← 上一题</button>
+                <button class="btn btn-secondary" id="btnNext" onclick="nextQuestion()">下一题 →</button>
+            </div>
+            <button class="btn btn-primary" id="btnSubmit" onclick="submitAnswer()">提交答案</button>
+        </div>
+        <div class="kbd-hints">
+            <span><span class="kbd">A-D</span> 选择</span>
+            <span><span class="kbd">Enter</span> 提交/下一题</span>
+            <span><span class="kbd">←</span> 上一题</span>
+            <span><span class="kbd">→</span> 下一题</span>
+        </div>
+
+        <div style="margin-top:24px">
+            <div class="ac-card">
+                <h3>答题卡 <span class="ac-progress" id="acProgress">0/74</span></h3>
+                <div class="ac-groups" id="acGroups"></div>
+                <div style="margin-top:14px;display:flex;gap:8px">
+                    <button class="btn btn-success" style="flex:1" onclick="finishQuiz()">查看成绩</button>
+                    <button class="btn btn-secondary" style="flex:1" onclick="resetQuiz()">重新开始</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shortcuts Panel -->
+    <div class="panel" id="panelShortcuts">
+        <div class="sc-tabs" id="scModeTabs">
+            <div class="sc-tab active" data-mode="browse" onclick="switchScMode('browse')">浏览快捷键</div>
+            <div class="sc-tab" data-mode="quiz" onclick="switchScMode('quiz')">快捷键答题</div>
+        </div>
+        <div id="scBrowseArea">
+            <div class="sc-tabs" id="scTabs"></div>
+            <div class="sc-grid" id="scGrid"></div>
+        </div>
+        <div id="scQuizArea" style="display:none">
+            <div class="progress-bar">
+                <div class="progress-track"><div class="progress-fill" id="scProgressFill"></div></div>
+                <div class="progress-text" id="scProgressText">0 / 0</div>
+            </div>
+            <div id="scQuizQ"></div>
+            <div class="nav">
+                <div class="nav-btns">
+                    <button class="btn btn-secondary" id="scBtnPrev" onclick="scPrev()">← 上一题</button>
+                    <button class="btn btn-secondary" id="scBtnNext" onclick="scNext()">下一题 →</button>
+                </div>
+                <button class="btn btn-primary" id="scBtnSubmit" onclick="scSubmit()">提交答案</button>
+            </div>
+            <div class="kbd-hints">
+                <span><span class="kbd">A-D</span> 选择</span>
+                <span><span class="kbd">Enter</span> 提交/下一题</span>
+                <span><span class="kbd">←</span> 上一题</span>
+                <span><span class="kbd">→</span> 下一题</span>
+            </div>
+            <div style="margin-top:24px">
+                <div class="ac-card">
+                    <h3>答题卡 <span class="ac-progress" id="scAcProgress">0/0</span></h3>
+                    <div class="ac-groups"><div class="ac-group"><div class="ac-group-title">快捷键 <span class="ac-group-count" id="scAcCount">0</span></div><div class="ac-grid" id="scAcGrid" style="grid-template-columns:repeat(8,34px)"></div></div></div>
+                    <div style="margin-top:14px;display:flex;gap:8px">
+                        <button class="btn btn-success" style="flex:1" onclick="scFinish()">查看成绩</button>
+                        <button class="btn btn-secondary" style="flex:1" onclick="scReset()">重新开始</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Result Modal -->
+<div class="modal" id="resultModal">
+    <div class="modal-box">
+        <div class="modal-score" id="resultScore">0</div>
+        <div class="modal-label" id="resultLabel">继续加油！</div>
+        <div class="modal-stats">
+            <div class="modal-stat"><div class="num" style="color:var(--success)" id="resultCorrect">0</div><div class="lbl">答对</div></div>
+            <div class="modal-stat"><div class="num" style="color:var(--danger)" id="resultWrong">0</div><div class="lbl">答错</div></div>
+            <div class="modal-stat"><div class="num" style="color:var(--muted)" id="resultUnanswered">0</div><div class="lbl">未答</div></div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeResult()">关闭</button>
+            <button class="btn btn-primary" onclick="closeResult();resetQuiz()">重新开始</button>
+        </div>
+    </div>
+</div>
+
+<script>
+var QUESTIONS = [{"type": "single", "question": "在photoshopCS3中，\"新建\"对话框中的\"背景内容\"选项里不包括", "correctLabel": "D", "options": [{"label": "A", "text": "背景色"}, {"label": "B", "text": "透明"}, {"label": "C", "text": "白色"}, {"label": "D", "text": "前景色"}]}, {"type": "single", "question": "下列关于椭圆形选框工具的不正确说法是", "correctLabel": "D", "options": [{"label": "A", "text": "按Shift键可以拖出圆形选区"}, {"label": "B", "text": "按Alt键可以从中心拖出椭圆形选区"}, {"label": "C", "text": "按Alt+Shift可以从中心拖出圆形选区"}, {"label": "D", "text": "按空格键可以重新拖出一新的选区"}]}, {"type": "single", "question": "Photoshop图像的最小单位是哪一个", "correctLabel": "A", "options": [{"label": "A", "text": "像素"}, {"label": "B", "text": "位"}, {"label": "C", "text": "路径"}, {"label": "D", "text": "密度"}]}, {"type": "single", "question": "以下不是图像大小的常用尺寸单位的是", "correctLabel": "C", "options": [{"label": "A", "text": "像素"}, {"label": "B", "text": "厘米"}, {"label": "C", "text": "像点"}, {"label": "D", "text": "英寸"}]}, {"type": "single", "question": "下面哪个命令用来选取整个图像中的相似区域", "correctLabel": "A", "options": [{"label": "A", "text": "色彩范围"}, {"label": "B", "text": "扩大选取"}, {"label": "C", "text": "变换选区"}, {"label": "D", "text": "扩边"}]}, {"type": "single", "question": "使用工具箱中的什么工具可以调整图像的色彩饱和度", "correctLabel": "D", "options": [{"label": "A", "text": "加深工具"}, {"label": "B", "text": "锐化工具"}, {"label": "C", "text": "模糊工具"}, {"label": "D", "text": "海绵工具"}]}, {"type": "single", "question": "在RGB模式的图像中加入一个新通道时，该通道是下面哪一种", "correctLabel": "C", "options": [{"label": "A", "text": "红色通道"}, {"label": "B", "text": "绿色通道"}, {"label": "C", "text": "Alpha通道"}, {"label": "D", "text": "蓝色通道"}]}, {"type": "single", "question": "下面的各种面板中不属于Photoshop的面板的是", "correctLabel": "D", "options": [{"label": "A", "text": "图层面板"}, {"label": "B", "text": "路径面板"}, {"label": "C", "text": "颜色面板"}, {"label": "D", "text": "变换面板"}]}, {"type": "single", "question": "在图层调板中，下面关于背景图层说法正确的是", "correctLabel": "B", "options": [{"label": "A", "text": "可以任意调整其前后顺序"}, {"label": "B", "text": "背景层可以进行编辑"}, {"label": "C", "text": "背景层与图层之间可以转换"}, {"label": "D", "text": "背景层不可以关闭层眼"}]}, {"type": "single", "question": "保存图像文件的快捷键是", "correctLabel": "D", "options": [{"label": "A", "text": "Ctrl+D"}, {"label": "B", "text": "Ctrl+O"}, {"label": "C", "text": "Ctrl+W"}, {"label": "D", "text": "Ctrl+S"}]}, {"type": "single", "question": "下面哪种滤镜可以用来去掉扫描的照片上的斑点，使图像更清晰", "correctLabel": "C", "options": [{"label": "A", "text": "模糊—高斯模糊"}, {"label": "B", "text": "艺术效果—海绵"}, {"label": "C", "text": "杂色—去斑"}, {"label": "D", "text": "素描—水彩画笔"}]}, {"type": "single", "question": "哪种命令可以将图像中相似颜色区域都加选到选区中", "correctLabel": "D", "options": [{"label": "A", "text": "扩大选取"}, {"label": "B", "text": "选取相似"}, {"label": "C", "text": "扩展"}, {"label": "D", "text": "魔术棒"}]}, {"type": "single", "question": "下列那种色彩模式可以直接转化为位图模式", "correctLabel": "C", "options": [{"label": "A", "text": "RGB模式"}, {"label": "B", "text": "CMYK模式"}, {"label": "C", "text": "双色调模式"}, {"label": "D", "text": "Lab模式"}]}, {"type": "single", "question": "下列哪种格式存储不可以包含Alpha通道", "correctLabel": "D", "options": [{"label": "A", "text": "PSD"}, {"label": "B", "text": "PDD"}, {"label": "C", "text": "TIFF"}, {"label": "D", "text": "GIF"}]}, {"type": "single", "question": "下列哪个可以切换为手掌工具", "correctLabel": "B", "options": [{"label": "A", "text": "按下F键"}, {"label": "B", "text": "按下空格键"}, {"label": "C", "text": "双击手掌工具"}, {"label": "D", "text": "双击缩放工具"}]}, {"type": "single", "question": "下列用哪个工具选择时，会受到所选物体边缘与背景对比度的影响", "correctLabel": "D", "options": [{"label": "A", "text": "矩形选框工具"}, {"label": "B", "text": "椭圆选框工具"}, {"label": "C", "text": "直线套索工具"}, {"label": "D", "text": "磁性套索工具"}]}, {"type": "single", "question": "在Photoshop中不可以改变图像色彩的命令是", "correctLabel": "C", "options": [{"label": "A", "text": "曲线调整"}, {"label": "B", "text": "色相\\饱和度"}, {"label": "C", "text": "变化调整"}, {"label": "D", "text": "去色"}]}, {"type": "single", "question": "下列哪种工具可以存储图像中的选区", "correctLabel": "D", "options": [{"label": "A", "text": "路径"}, {"label": "B", "text": "画笔"}, {"label": "C", "text": "图层"}, {"label": "D", "text": "通道"}]}, {"type": "single", "question": "Photoshop常用的文件压缩格式是", "correctLabel": "B", "options": [{"label": "A", "text": "PSD"}, {"label": "B", "text": "JPG"}, {"label": "C", "text": "TIFF"}, {"label": "D", "text": "GIF"}]}, {"type": "single", "question": "在图像编辑过程中，如果出现误操作，可以通过什么操作恢复到上一步", "correctLabel": "A", "options": [{"label": "A", "text": "Ctrl+Z"}, {"label": "B", "text": "Ctrl+Y"}, {"label": "C", "text": "Ctrl+D"}, {"label": "D", "text": "Ctrl+Q"}]}, {"type": "single", "question": "RGB模式的图像中每个像素的颜色值都有R、G、B三个数值来决定，每个数值的范围是0到255。当R、G、B数值相等、均为255、均为0时，最终的颜色分别是", "correctLabel": "A", "options": [{"label": "A", "text": "中性灰色、纯白色、纯黑色"}, {"label": "B", "text": "偏色的灰色、纯白色、纯黑色"}, {"label": "C", "text": "中性灰色、纯黑色、纯白色"}, {"label": "D", "text": "偏色的灰色、纯黑色、纯白色"}]}, {"type": "single", "question": "在色彩范围对话框中通过调整哪个值来调整颜色范围", "correctLabel": "A", "options": [{"label": "A", "text": "容差值"}, {"label": "B", "text": "消除混合"}, {"label": "C", "text": "羽化"}, {"label": "D", "text": "模糊"}]}, {"type": "single", "question": "前景色和背景色相互转换的快捷键是", "correctLabel": "A", "options": [{"label": "A", "text": "X键"}, {"label": "B", "text": "Z键"}, {"label": "C", "text": "A键"}, {"label": "D", "text": "Tab键"}]}, {"type": "single", "question": "下面对\"颜色\"调板描述正确的是？", "correctLabel": "D", "options": [{"label": "A", "text": "只能以RGB色彩模式调配颜色"}, {"label": "B", "text": "只能以CMYK色彩模式调配颜色"}, {"label": "C", "text": "只能以Lab色彩模式调配颜色"}, {"label": "D", "text": "可以以RGB、CMYK、Lab、灰度、HSB五种模式进行颜色的调配"}]}, {"type": "single", "question": "下面哪个不是Photoshop中的色彩模式？", "correctLabel": "C", "options": [{"label": "A", "text": "CMYK"}, {"label": "B", "text": "Lab"}, {"label": "C", "text": "DCS"}, {"label": "D", "text": "位图"}], "note": "⚠️ 此题有争议：PDF标准答案为D（位图），但DCS实际上是Photoshop的一种色彩模式（多通道设备模式），正确答案应为C（DCS），此题存在歧义，仅供参考。"}, {"type": "single", "question": "应用【移动工具】移动图像时按住什么键，可以在移动的同时将选区内图像复制一份", "correctLabel": "C", "options": [{"label": "A", "text": "Shift"}, {"label": "B", "text": "Ctrl"}, {"label": "C", "text": "Alt"}, {"label": "D", "text": "Alt+Ctrl"}]}, {"type": "single", "question": "选取【横排文本工具】，在其属性栏内单击什么按钮，可以弹出【字符】面板和【段落】面板", "correctLabel": "B", "options": [{"label": "A", "text": "切换字符和段落面板按钮"}, {"label": "B", "text": "显示字符和段落面板按钮"}, {"label": "C", "text": "打开字符面板按钮"}, {"label": "D", "text": "切换段落面板按钮"}]}, {"type": "single", "question": "新建文件单击菜单中的哪个/【新建】命令，或按下什么快捷键", "correctLabel": "A", "options": [{"label": "A", "text": "【文件】Ctrl+N"}, {"label": "B", "text": "【编辑】Ctrl+N"}, {"label": "C", "text": "【文件】Ctrl+D"}, {"label": "D", "text": "【图层】Shift+N"}]}, {"type": "single", "question": "使用圆形选框工具时，需配合什么键才能绘制出正圆", "correctLabel": "A", "options": [{"label": "A", "text": "SHIFT"}, {"label": "B", "text": "CTRL"}, {"label": "C", "text": "TAB"}, {"label": "D", "text": "Photoshop不能画正圆"}]}, {"type": "multiple", "question": "下列特效中属于图层样式的有", "correctLabel": "ABD", "options": [{"label": "A", "text": "【投影】"}, {"label": "B", "text": "【内发光】"}, {"label": "C", "text": "【渐变映射】"}, {"label": "D", "text": "【渐变叠加】"}]}, {"type": "multiple", "question": "执行菜单栏中的【图层】/【栅格化】命令，可以将下列图层类型转换为普通图层的有", "correctLabel": "AD", "options": [{"label": "A", "text": "文字图层"}, {"label": "B", "text": "背景层"}, {"label": "C", "text": "图层组"}, {"label": "D", "text": "形状层"}]}, {"type": "multiple", "question": "【图像】/【调整】/【去色】命令与【图像】/【模式】/【灰度】命令都可以使图像呈灰色显示，它们的主要区别有", "correctLabel": "BD", "options": [{"label": "A", "text": "两个命令会使图像分别呈现出不同的灰色倾向"}, {"label": "B", "text": "运用【去色】命令处理的图像不会改变图像颜色模式，而【灰度】命令则使图像的颜色模式转变为灰度"}, {"label": "C", "text": "相对于【灰度】命令，【去色】命令使图像在转换为灰色调后保留了更多的细节"}, {"label": "D", "text": "【去色】命令可作用于当前选区内的局部图像，而【灰度】命令只能作用于全图"}]}, {"type": "multiple", "question": "下列选项属于Photoshop中文字排版功能的有", "correctLabel": "BCD", "options": [{"label": "A", "text": "可以实现多页排版"}, {"label": "B", "text": "可以采用横排文字和直排文字两种方式输入文本"}, {"label": "C", "text": "可以沿路径输入文字"}, {"label": "D", "text": "可以在路径区域内输入文字"}]}, {"type": "multiple", "question": "在Photoshop中，下列图像格式中的都能够保留图层信息", "correctLabel": "AC", "options": [{"label": "A", "text": "TIFF"}, {"label": "B", "text": "DCS 2.0"}, {"label": "C", "text": "PSD"}, {"label": "D", "text": "JPEG"}]}, {"type": "multiple", "question": "路径工具的作用主要有", "correctLabel": "BCD", "options": [{"label": "A", "text": "改变路径内图像的形状"}, {"label": "B", "text": "在路径中填充色彩"}, {"label": "C", "text": "将路径转为选择区域"}, {"label": "D", "text": "用画笔工具描边路径"}]}, {"type": "multiple", "question": "以下命令中可以选择像素的是", "correctLabel": "ABC", "options": [{"label": "A", "text": "套索工具"}, {"label": "B", "text": "魔棒工具"}, {"label": "C", "text": "色彩范围"}, {"label": "D", "text": "羽化"}]}, {"type": "multiple", "question": "在Photoshop中移动图层，需要使用什么工具", "correctLabel": "C", "options": [{"label": "A", "text": "选框工具"}, {"label": "B", "text": "魔棒工具"}, {"label": "C", "text": "移动工具"}, {"label": "D", "text": "文字工具"}]}, {"type": "multiple", "question": "在Photoshop中可以改变图像色彩的命令是", "correctLabel": "AC", "options": [{"label": "A", "text": "色彩平衡"}, {"label": "B", "text": "颜色分配表"}, {"label": "C", "text": "色阶"}, {"label": "D", "text": "色彩范围"}]}, {"type": "multiple", "question": "以下键盘快捷方式中可以改变图像大小的是", "correctLabel": "A", "options": [{"label": "A", "text": "Ctrl+T"}, {"label": "B", "text": "Ctrl+Alt"}, {"label": "C", "text": "Ctrl+S"}, {"label": "D", "text": "Ctrl+V"}]}, {"type": "judge", "question": "图层就像是一组可以绘制、存放图像的透明电子画布。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "当位图图像由大变小时，其印刷质量不会降低；而当图像由小变大时，其印刷质量将会下降。（  ）", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "执行〖通过拷贝的图层〗或〖通过剪切的图层〗命令，将会建立一个新的图层。( )", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "对图像进行缩放变换时，同时按住Alt或Shift键，图像的大小比例不变。（  ）", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "photoshop具有强大的图像处理功能，可是没有绘画功能。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "在Photoshop中，通过调整文本图层的“混合选项”来制作文字特效。（  ）", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "在Photoshop中不可以为文字图层设置阴影效果。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "在Photoshop中，滤镜效果只能应用于当前可视图层。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "在Photoshop中，图层的不透明度决定了该图层显示其下层图层的清晰度。数值越大，其透明度越高，显示其下层图层越清楚。（ ）", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "用户可以对 [图层]面板中的任何图层调整叠放顺序。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "Photoshop是目前最常用的位图图像处理软件。Photoshop是目前应用最广泛的位图图像处理软件之一。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "分辨率是指单位长度内所含的像素点的多少。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "色阶调整是使用高光、中间调、和暗调3个变量进行图像色调调整的。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "取消选择的快捷键是Ctrl+U。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "饱和度也称彩度，是指颜色的强度或纯度。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "矩形选框工具适合于选取规则图像。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "使用photoshop提供的“色阶”、“曲线”、“色彩平衡”、“亮度/对比度”等命令对图像进行色彩调整，可以使图像的色彩更丰富。（  ）", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "photoshop中RGB模式指的是（红，黄，蓝）模式。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "背景层可以添加图层蒙版。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "(  )Photoshop中填充前景色的快捷键是Ctrl+Delete。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "(  )计算机中的图像主要分为两大类：矢量图和位图，而 Photoshop 中绘制的是矢量图。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "对图像进行“羽化”效果处理，羽化值设置越小，图像的边缘就会越虚。（  ）", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "打开文件浏览器的热键是Ctrl+Shift+O。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "用缩放工具放大或缩小图像显示比例，将改变图像的实际尺寸。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "切换屏幕模式的热键是X。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "在使用移动工具时按下SHIFT键可以复制图像。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "描述颜色的三种语言是色相、饱和度、色阶。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "魔棒工具的容差值越大，选中的范围也越大。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "judge", "question": "斜面和浮雕效果样式中只有内斜面、外斜面两种。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "B"}, {"type": "judge", "question": "魔棒是利用图像中颜色相似性质来选择区域。", "options": [{"label": "A", "text": "正确"}, {"label": "B", "text": "错误"}], "correctLabel": "A"}, {"type": "short", "question": "什么是图像分辨率 ？", "answer": "指图像中每单位长度所包含的像素或点的数目，常以像素/英寸（ppi）为单位来 表示。"}, {"type": "short", "question": "修复画笔工具、修补工具的共同特点是什么？", "answer": "修复画笔工具、修补工具具有自动匹配颜色过渡的功能，使修复后的效果自然融 入到周围图像中，保留着图像原有的纹理和亮度。"}, {"type": "short", "question": "Photoshop菜单栏中包括哪九个菜单项？", "answer": "文件、编辑、图像、图层、选择、滤镜、视图、窗口、帮助"}, {"type": "short", "question": "Photoshop的五组控制面板是哪些？", "answer": "画笔 导航器 颜色 历史记录 图层"}, {"type": "short", "question": "仿制图章工具和修复画笔工具有哪些使用区别？", "answer": "仿制图章工具只是把局部的图像复制到另一处。当修复大面积相似颜色的暇 疵时，使用修复画笔工具是非常有优势的。然而当在图像中边缘的部分修复还是 需要使用仿制图章工具。"}, {"type": "short", "question": "常用的文件格式有那些？", "answer": "PSD、BMP、JPG、GIF、PCX、TIF、GIF 、EPS、PDF （对四个以上就 可以）"}, {"type": "short", "question": "在PHOTOSHOP中设置前/背景色的方法有哪些？", "answer": "拾色器、颜色面板、色板面板、吸管工具"}, {"type": "short", "question": "Photoshop CS3的工作界面主要由8部分组成：", "answer": "标题栏、菜单栏、工具选项栏、工具箱、调板窗、浮动调板、图象窗口、工 作区。"}, {"type": "short", "question": "写出10个常用快捷键：", "answer": "自由变换：CTRL+T，按SHIFT键可实现等比缩放。 羽化：SHIFT+F6。 取消选择：CTRL+ D 填充前景色：ALT+DEL 填充背景色：CTRL+ DEL 色彩平衡：CTRL+B 色阶：CTRL+L 色相饱和度：CTRL+U 剪切 CTRL+X 复制 CTRL+C 粘贴 CTRL+V 打开 CTRL+O 保存 CTRL+S"}, {"type": "short", "question": "图层蒙版的优点和主要作用：", "answer": "图层蒙版的优点 （1）修改方便，图层蒙版可以删除、移动、修改，不会因为使用橡皮擦或 剪切删除而造成不可返回的遗憾； （2）可运用不同滤镜，以产生一些意想不到的特效。 图层蒙版的主要作用： 遮蔽、抠图、图层间的溶合、淡化图层边缘。 使用图层蒙版时要注意两点： （1）背景层不能添加图层蒙版； （2）在【图层面板】选择图层蒙版缩略图才可以对图层蒙版修改，如果选 择的是被蒙版缩略图则修改的是被蒙版层。"}];
+var SHORTCUTS = [{"category": "文件", "name": "新建", "keys": "CTRL+N"}, {"category": "文件", "name": "打开", "keys": "CTRL+O"}, {"category": "文件", "name": "保存", "keys": "CTRL+S"}, {"category": "文件", "name": "另存为", "keys": "CTRL+SHIFT+S"}, {"category": "文件", "name": "退出", "keys": "CTRL+Q"}, {"category": "编辑", "name": "撤消", "keys": "CTRL+Z"}, {"category": "编辑", "name": "剪切", "keys": "CTRL+X"}, {"category": "编辑", "name": "复制", "keys": "CTRL+C"}, {"category": "编辑", "name": "粘贴", "keys": "CTRL+V"}, {"category": "编辑", "name": "自由变换", "keys": "CTRL+T"}, {"category": "编辑", "name": "再次变换", "keys": "CTRL+SHIFT+T"}, {"category": "编辑", "name": "复制变换", "keys": "CTRL+alt+T"}, {"category": "图象", "name": "调整→色阶", "keys": "CTRL+L"}, {"category": "图象", "name": "调整→曲线", "keys": "CTRL+M"}, {"category": "图象", "name": "调整→色彩平衡", "keys": "CTRL+B"}, {"category": "图象", "name": "调整→色相/饱和度", "keys": "CTRL+U"}, {"category": "图象", "name": "调整→去色", "keys": "CTRL+SHIFT+U"}, {"category": "图象", "name": "调整→反相", "keys": "CTRL+I"}, {"category": "图象", "name": "打印", "keys": "CTRL+P"}, {"category": "图层", "name": "新建图层", "keys": "CTRL+SHIFT+N"}, {"category": "图层", "name": "新建通过复制的图层", "keys": "CTRL+J"}, {"category": "图层", "name": "合并图层", "keys": "CTRL+E"}, {"category": "图层", "name": "合并可见图层", "keys": "CTRL+SHIFT+E"}, {"category": "选择", "name": "全选", "keys": "CTRL+A"}, {"category": "选择", "name": "取消选择", "keys": "CTRL+D"}, {"category": "选择", "name": "反选", "keys": "CTRL+SHIFT+I"}, {"category": "选择", "name": "羽化", "keys": "SHIFT+F6（CTRL+ALT+D）"}, {"category": "滤镜", "name": "上次滤镜操作", "keys": "CTRL+F"}, {"category": "视图", "name": "放大", "keys": "CTRL++"}, {"category": "视图", "name": "缩小", "keys": "CTRL+-"}, {"category": "视图", "name": "显示标尺", "keys": "CTRL+R"}, {"category": "视图", "name": "满画布显示", "keys": "CTRL+0"}, {"category": "窗口", "name": "关闭全部", "keys": "CTRL+SHIFT+W"}];
+var CHAPTER_ID = "ps_quiz";
+var currentIndex = 0;
+var userAnswers = {};
+var answeredStatus = {};
+var textAnswers = {};
+var feedbackTimer = null;
+var revealedAnswers = {};
+
+function loadState(){
+    var vk='ps_quiz_version';
+    if(localStorage.getItem(vk)!=='3'){localStorage.removeItem('ps_quiz_'+CHAPTER_ID);localStorage.setItem(vk,'3');return;}
+    var s=localStorage.getItem('ps_quiz_'+CHAPTER_ID);
+    if(s){try{var d=JSON.parse(s);userAnswers=d.userAnswers||{};answeredStatus=d.answeredStatus||{};textAnswers=d.textAnswers||{};revealedAnswers=d.revealedAnswers||{};}catch(e){}}
+}
+function saveState(){
+    localStorage.setItem('ps_quiz_'+CHAPTER_ID,JSON.stringify({userAnswers,answeredStatus,textAnswers,revealedAnswers}));
+}
+
+function isTextType(q){return q.type==='short'||q.type==='essay'||q.type==='explain';}
+
+function escapeHtml(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+
+function switchTab(tab){
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+    document.querySelector('[data-tab="'+tab+'"]').classList.add('active');
+    if(tab==='quiz')document.getElementById('panelQuiz').classList.add('active');
+    else if(tab==='shortcuts'){document.getElementById('panelShortcuts').classList.add('active');renderShortcuts();}
+}
+
+function renderQuestion(){
+    var q=QUESTIONS[currentIndex];
+    var area=document.getElementById('questionArea');
+    var progress=((currentIndex+1)/QUESTIONS.length)*100;
+    document.getElementById('progressFill').style.width=progress+'%';
+    document.getElementById('progressText').textContent=(currentIndex+1)+' / '+QUESTIONS.length;
+
+    var typeLabels={single:'单选题',multiple:'多选题',judge:'判断题',short:'简答题'};
+    var typeLabel=typeLabels[q.type]||'题目';
+
+    var html='';
+    if(isTextType(q)){
+        html+='<div class="q-card">';
+        html+='<div class="q-meta"><span class="q-num">第 '+(currentIndex+1)+' 题</span><span class="q-type-tag short">'+typeLabel+'</span></div>';
+        html+='<div class="q-text">'+escapeHtml(q.question)+'</div>';
+        html+='<textarea class="text-area" id="textAnswer" placeholder="请在此输入你的答案..." oninput="saveTextAnswer('+currentIndex+',this.value)">'+escapeHtml(textAnswers[currentIndex]||'')+'</textarea>';
+        if(!revealedAnswers[currentIndex]){
+            html+='<button class="btn btn-primary" style="margin-top:12px" onclick="revealAnswer('+currentIndex+')">查看参考答案</button>';
+        }
+        html+='<div class="text-ref'+(revealedAnswers[currentIndex]?' show':'')+'" id="refAnswer">';
+        html+='<div class="text-ref-title">参考答案</div>';
+        html+='<div class="text-ref-content">'+escapeHtml(q.answer||'暂无答案')+'</div>';
+        html+='</div>';
+        html+='</div>';
+    }else{
+        html+='<div class="q-card">';
+        html+='<div class="q-meta"><span class="q-num">第 '+(currentIndex+1)+' 题</span><span class="q-type-tag '+q.type+'">'+typeLabel+'</span>';
+        if(q.type==='multiple')html+='<span style="font-size:12px;color:var(--warning);font-weight:600">（多选）</span>';
+        html+='</div>';
+        html+='<div class="q-text">'+escapeHtml(q.question)+'</div>';
+        if(q.note){html+='<div style="background:linear-gradient(135deg,#fff3cd,#ffe0e0);border:2px solid #ff9800;border-radius:10px;padding:12px 16px;margin:10px 0;font-size:13px;color:#e65100;font-weight:600;line-height:1.6">'+q.note+'</div>';}
+        html+='<div class="options">';
+        q.options.forEach(function(opt){
+            var sel=userAnswers[currentIndex]&&userAnswers[currentIndex].includes(opt.label);
+            html+='<div class="option'+(sel?' selected':'')+'" data-label="'+opt.label+'">';
+            html+='<div class="option-label">'+opt.label+'</div>';
+            html+='<div class="option-text">'+escapeHtml(opt.text)+'</div>';
+            html+='</div>';
+        });
+        html+='</div>';
+        if(answeredStatus[currentIndex])html+=renderFeedback(q);
+        html+='</div>';
+    }
+    area.innerHTML=html;
+
+    if(!isTextType(q)){
+        area.querySelectorAll('.option').forEach(function(el){
+            el.addEventListener('click',function(){
+                if(answeredStatus[currentIndex])return;
+                selectOption(currentIndex,el.getAttribute('data-label'));
+            });
+        });
+    }
+
+    document.getElementById('btnPrev').disabled=currentIndex===0;
+    document.getElementById('btnNext').disabled=currentIndex===QUESTIONS.length-1;
+
+    var submitBtn=document.getElementById('btnSubmit');
+    if(isTextType(q)){
+        submitBtn.textContent=revealedAnswers[currentIndex]?'已查看':'查看答案';
+        submitBtn.style.display='inline-block';
+        submitBtn.onclick=function(){revealAnswer(currentIndex);};
+    }else if(q.type==='multiple'){
+        if(answeredStatus[currentIndex]){submitBtn.textContent='已提交';submitBtn.disabled=true;}
+        else{submitBtn.textContent='提交答案';submitBtn.disabled=false;}
+        submitBtn.style.display='inline-block';
+        submitBtn.onclick=function(){submitAnswer();};
+    }else{
+        if(answeredStatus[currentIndex]){submitBtn.textContent='已作答';submitBtn.disabled=true;}
+        else{submitBtn.textContent='选择即作答';submitBtn.disabled=true;}
+        submitBtn.style.display='inline-block';
+        submitBtn.onclick=function(){submitAnswer();};
+    }
+
+    renderAnswerCard();
+}
+
+function saveTextAnswer(i,v){textAnswers[i]=v;saveState();}
+function revealAnswer(i){revealedAnswers[i]=true;saveState();renderQuestion();}
+
+function renderFeedback(q){
+    var status=answeredStatus[currentIndex];
+    var userAns=userAnswers[currentIndex]||[];
+    var correctAns=q.correctLabel?q.correctLabel.split(''):[];
+    var html='<div class="feedback '+status+'">';
+    if(status==='correct'){html+='<div class="feedback-title">回答正确！</div>';}
+    else{html+='<div class="feedback-title">回答错误！</div>';html+='<div class="feedback-answer">你的答案：<strong>'+(userAns.join('')||'未作答')+'</strong></div>';html+='<div class="feedback-answer">正确答案：<strong>'+q.correctLabel+'</strong></div>';}
+    html+='</div>';
+    if(feedbackTimer)cancelAnimationFrame(feedbackTimer);
+    feedbackTimer=requestAnimationFrame(function(){
+        feedbackTimer=null;
+        if(!answeredStatus[currentIndex])return;
+        q.options.forEach(function(opt){
+            var el=document.querySelector('.option[data-label="'+opt.label+'"]');
+            if(!el)return;
+            el.classList.add('disabled');
+            if(correctAns.indexOf(opt.label)>=0){el.classList.add('correct');var s=document.createElement('span');s.className='option-icon';s.textContent='✓';s.style.color='var(--success)';el.appendChild(s);}
+            else if(userAns.indexOf(opt.label)>=0){el.classList.add('wrong');var s2=document.createElement('span');s2.className='option-icon';s2.textContent='✗';s2.style.color='var(--danger)';el.appendChild(s2);}
+        });
+    });
+    return html;
+}
+
+function selectOption(qIndex,label){
+    if(answeredStatus[qIndex])return;
+    var q=QUESTIONS[qIndex];
+    if(!userAnswers[qIndex])userAnswers[qIndex]=[];
+    if(q.type==='multiple'){
+        var idx=userAnswers[qIndex].indexOf(label);
+        if(idx>=0)userAnswers[qIndex].splice(idx,1);
+        else userAnswers[qIndex].push(label);
+        userAnswers[qIndex].sort();
+        saveState();renderQuestion();
+    }else{
+        userAnswers[qIndex]=[label];
+        saveState();
+        submitAnswer();
+    }
+}
+
+function submitAnswer(){
+    var q=QUESTIONS[currentIndex];
+    if(isTextType(q)){revealAnswer(currentIndex);return;}
+    if(answeredStatus[currentIndex])return;
+    var userAns=userAnswers[currentIndex]||[];
+    if(userAns.length===0){alert('请先选择答案！');return;}
+    var correctAns=q.correctLabel?q.correctLabel.split('').sort():[];
+    var userSorted=userAns.slice().sort();
+    var isCorrect=JSON.stringify(userSorted)===JSON.stringify(correctAns);
+    answeredStatus[currentIndex]=isCorrect?'correct':'wrong';
+    saveState();renderQuestion();
+}
+
+function prevQuestion(){if(currentIndex>0){currentIndex--;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}}
+function nextQuestion(){if(currentIndex<QUESTIONS.length-1){currentIndex++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}}
+function jumpTo(i){currentIndex=i;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderAnswerCard(){
+    var groups={};
+    var order=['single','multiple','judge','short'];
+    var labels={single:'单选',multiple:'多选',judge:'判断',short:'简答'};
+    QUESTIONS.forEach(function(q,i){if(!groups[q.type])groups[q.type]=[];groups[q.type].push({q:q,index:i});});
+    var html='';
+    order.forEach(function(type){
+        if(!groups[type])return;
+        var items=groups[type];
+        html+='<div class="ac-group">';
+        html+='<div class="ac-group-title">'+labels[type]+' <span class="ac-group-count">'+items.length+'</span></div>';
+        html+='<div class="ac-grid">';
+        items.forEach(function(item){
+            var i=item.index,q=item.q;
+            var cls='unanswered';
+            if(isTextType(q)){if(revealedAnswers[i])cls='correct';else if(textAnswers[i]&&textAnswers[i].trim())cls='correct';}
+            else{if(answeredStatus[i]==='correct')cls='correct';else if(answeredStatus[i]==='wrong')cls='wrong';}
+            if(i===currentIndex)cls+=' current';
+            html+='<div class="ac-cell '+cls+'" data-idx="'+i+'">'+(i+1)+'</div>';
+        });
+        html+='</div></div>';
+    });
+    document.getElementById('acGroups').innerHTML=html;
+    document.querySelectorAll('.ac-cell').forEach(function(cell){
+        cell.addEventListener('click',function(){jumpTo(parseInt(cell.getAttribute('data-idx')));});
+    });
+    var answered=0;
+    QUESTIONS.forEach(function(q,i){
+        if(isTextType(q)){if(revealedAnswers[i]||(textAnswers[i]&&textAnswers[i].trim()))answered++;}
+        else{if(answeredStatus[i])answered++;}
+    });
+    document.getElementById('acProgress').textContent=answered+'/'+QUESTIONS.length;
+}
+
+function renderShortcuts(){
+    var categories=[];
+    SHORTCUTS.forEach(function(s){if(categories.indexOf(s.category)<0)categories.push(s.category);});
+    var tabsHtml='<div class="sc-tab active" data-cat="all">全部</div>';
+    categories.forEach(function(c){if(c)tabsHtml+='<div class="sc-tab" data-cat="'+c+'">'+c+'</div>';});
+    document.getElementById('scTabs').innerHTML=tabsHtml;
+    document.querySelectorAll('.sc-tab').forEach(function(t){
+        t.addEventListener('click',function(){
+            document.querySelectorAll('.sc-tab').forEach(function(x){x.classList.remove('active');});
+            t.classList.add('active');
+            renderScGrid(t.getAttribute('data-cat'));
+        });
+    });
+    renderScGrid('all');
+}
+
+function renderScGrid(cat){
+    var filtered=cat==='all'?SHORTCUTS:SHORTCUTS.filter(function(s){return s.category===cat;});
+    var html='';
+    filtered.forEach(function(s,i){
+        var keys=s.keys.split('+');
+        var keysHtml='';
+        keys.forEach(function(k,j){if(j>0)keysHtml+='<span style="color:var(--muted);font-weight:400">+</span>';keysHtml+='<span class="sc-key">'+k.trim()+'</span>';});
+        html+='<div class="sc-card" style="animation-delay:'+(i*0.03)+'s">';
+        html+='<div class="sc-cat">'+escapeHtml(s.category)+'</div>';
+        html+='<div class="sc-name">'+escapeHtml(s.name)+'</div>';
+        html+='<div class="sc-keys">'+keysHtml+'</div>';
+        html+='</div>';
+    });
+    document.getElementById('scGrid').innerHTML=html;
+}
+
+function finishQuiz(){
+    var total=QUESTIONS.length,answered=0,correct=0,wrong=0;
+    QUESTIONS.forEach(function(q,i){
+        if(isTextType(q)){if(revealedAnswers[i]||(textAnswers[i]&&textAnswers[i].trim())){answered++;correct++;}}
+        else{if(answeredStatus[i]==='correct'){answered++;correct++;}else if(answeredStatus[i]==='wrong'){answered++;wrong++;}}
+    });
+    var unanswered=total-answered;
+    var score=total>0?Math.round((correct/total)*100):0;
+    document.getElementById('resultScore').textContent=score;
+    document.getElementById('resultScore').className='modal-score '+(score>=60?'pass':'fail');
+    document.getElementById('resultLabel').textContent=score>=60?'恭喜通过！':'继续加油！';
+    document.getElementById('resultCorrect').textContent=correct;
+    document.getElementById('resultWrong').textContent=wrong;
+    document.getElementById('resultUnanswered').textContent=unanswered;
+    document.getElementById('resultModal').classList.add('show');
+}
+function closeResult(){document.getElementById('resultModal').classList.remove('show');}
+
+function resetQuiz(){
+    if(!confirm('确定重新开始？所有记录将被清除。'))return;
+    if(feedbackTimer){cancelAnimationFrame(feedbackTimer);feedbackTimer=null;}
+    userAnswers={};answeredStatus={};textAnswers={};revealedAnswers={};currentIndex=0;
+    saveState();renderQuestion();
+}
+
+// Keyboard
+function handleKeyboard(e){
+    var q=QUESTIONS[currentIndex];if(!q)return;
+    var ae=document.activeElement;
+    if(ae&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT')){
+        if(e.key==='Escape'){ae.blur();e.preventDefault();}return;
+    }
+    var key=e.key.toUpperCase();
+    if(!isTextType(q)&&!answeredStatus[currentIndex]){
+        if(key>='A'&&key<='E'){
+            var exists=q.options.some(function(o){return o.label===key;});
+            if(exists){selectOption(currentIndex,key);e.preventDefault();return;}
+        }
+    }
+    if(e.key==='Enter'){
+        if(isTextType(q)){if(!revealedAnswers[currentIndex])revealAnswer(currentIndex);}
+        else if(q.type==='multiple'&&!answeredStatus[currentIndex])submitAnswer();
+        else if(currentIndex<QUESTIONS.length-1)nextQuestion();
+        e.preventDefault();return;
+    }
+    if(e.key==='ArrowRight'){if(currentIndex<QUESTIONS.length-1){nextQuestion();e.preventDefault();}return;}
+    if(e.key==='ArrowLeft'){if(currentIndex>0){prevQuestion();e.preventDefault();}return;}
+}
+
+// Init
+loadState();
+renderQuestion();
+document.addEventListener('keydown',handleKeyboard);
+
+// ===== Shortcut Quiz =====
+var scQuizQuestions=[];
+var scIndex=0;
+var scAnswers={};
+var scAnswered={};
+var scFeedbackTimer=null;
+
+function switchScMode(mode){
+    document.querySelectorAll('#scModeTabs .sc-tab').forEach(function(t){t.classList.remove('active');});
+    document.querySelector('#scModeTabs [data-mode="'+mode+'"]').classList.add('active');
+    if(mode==='browse'){
+        document.getElementById('scBrowseArea').style.display='';
+        document.getElementById('scQuizArea').style.display='none';
+    }else{
+        document.getElementById('scBrowseArea').style.display='none';
+        document.getElementById('scQuizArea').style.display='';
+        if(scQuizQuestions.length===0)scInitQuiz();
+        else scRenderQuestion();
+    }
+}
+
+function scInitQuiz(){
+    // Build quiz: for each shortcut, show name, pick correct keys from 4 options
+    scQuizQuestions=[];
+    SHORTCUTS.forEach(function(s,i){
+        // Pick 3 random wrong answers from other shortcuts' keys
+        var wrongPool=SHORTCUTS.filter(function(x,j){return j!==i;}).map(function(x){return x.keys;});
+        // Shuffle and pick 3 unique
+        var wrongs=[];
+        var poolCopy=wrongPool.slice();
+        while(wrongs.length<3&&poolCopy.length>0){
+            var idx=Math.floor(Math.random()*poolCopy.length);
+            if(wrongs.indexOf(poolCopy[idx])<0)wrongs.push(poolCopy[idx]);
+            poolCopy.splice(idx,1);
+        }
+        // Build options: correct + 3 wrong, shuffle
+        var options=[{label:'A',text:s.keys,correct:true}];
+        var labels=['B','C','D'];
+        wrongs.forEach(function(w,i){
+            options.push({label:labels[i],text:w,correct:false});
+        });
+        // Shuffle
+        options.sort(function(){return Math.random()-0.5;});
+        // Relabel
+        options.forEach(function(o,i){o.label=String.fromCharCode(65+i);});
+        
+        scQuizQuestions.push({
+            question:'在Photoshop中，"'+s.name+'"的快捷键是什么？',
+            options:options,
+            correctLabel:options.find(function(o){return o.correct;}).label,
+            shortcutIndex:i
+        });
+    });
+    scIndex=0;scAnswers={};scAnswered={};
+    document.getElementById('scAcCount').textContent=scQuizQuestions.length;
+    scRenderQuestion();
+}
+
+function scRenderQuestion(){
+    var q=scQuizQuestions[scIndex];
+    if(!q)return;
+    var progress=((scIndex+1)/scQuizQuestions.length)*100;
+    document.getElementById('scProgressFill').style.width=progress+'%';
+    document.getElementById('scProgressText').textContent=(scIndex+1)+' / '+scQuizQuestions.length;
+    
+    var html='<div class="q-card">';
+    html+='<div class="q-meta"><span class="q-num">第 '+(scIndex+1)+' 题</span><span class="q-type-tag single">快捷键</span></div>';
+    html+='<div class="q-text">'+escapeHtml(q.question)+'</div>';
+    html+='<div class="options">';
+    q.options.forEach(function(opt){
+        var sel=scAnswers[scIndex]&&scAnswers[scIndex].includes(opt.label);
+        html+='<div class="option'+(sel?' selected':'')+'" data-label="'+opt.label+'">';
+        html+='<div class="option-label">'+opt.label+'</div>';
+        // Format keys nicely
+        var keysHtml='';
+        opt.text.split('+').forEach(function(k,j){if(j>0)keysHtml+='<span style="color:var(--muted);margin:0 2px">+</span>';keysHtml+='<span style="font-family:monospace;font-weight:700;color:var(--primary-dark)">'+k.trim()+'</span>';});
+        html+='<div class="option-text">'+keysHtml+'</div>';
+        html+='</div>';
+    });
+    html+='</div>';
+    if(scAnswered[scIndex])html+=scRenderFeedback(q);
+    html+='</div>';
+    
+    document.getElementById('scQuizQ').innerHTML=html;
+    
+    document.querySelectorAll('#scQuizQ .option').forEach(function(el){
+        el.addEventListener('click',function(){
+            if(scAnswered[scIndex])return;
+            scSelect(scIndex,el.getAttribute('data-label'));
+        });
+    });
+    
+    document.getElementById('scBtnPrev').disabled=scIndex===0;
+    document.getElementById('scBtnNext').disabled=scIndex===scQuizQuestions.length-1;
+    
+    var submitBtn=document.getElementById('scBtnSubmit');
+    if(scAnswered[scIndex]){submitBtn.textContent='已作答';submitBtn.disabled=true;}
+    else{submitBtn.textContent='选择即作答';submitBtn.disabled=true;}
+    
+    scRenderAnswerCard();
+}
+
+function scRenderFeedback(q){
+    var status=scAnswered[scIndex];
+    var userAns=scAnswers[scIndex]||[];
+    var html='<div class="feedback '+status+'">';
+    if(status==='correct'){html+='<div class="feedback-title">回答正确！</div>';}
+    else{html+='<div class="feedback-title">回答错误！</div>';html+='<div class="feedback-answer">你的答案：<strong>'+(userAns.join('')||'未作答')+'</strong></div>';html+='<div class="feedback-answer">正确答案：<strong>'+q.correctLabel+'</strong></div>';}
+    html+='</div>';
+    if(scFeedbackTimer)cancelAnimationFrame(scFeedbackTimer);
+    scFeedbackTimer=requestAnimationFrame(function(){
+        scFeedbackTimer=null;
+        if(!scAnswered[scIndex])return;
+        q.options.forEach(function(opt){
+            var el=document.querySelector('#scQuizQ .option[data-label="'+opt.label+'"]');
+            if(!el)return;
+            el.classList.add('disabled');
+            if(opt.correct){el.classList.add('correct');var s=document.createElement('span');s.className='option-icon';s.textContent='✓';s.style.color='var(--success)';el.appendChild(s);}
+            else if(userAns.indexOf(opt.label)>=0){el.classList.add('wrong');var s2=document.createElement('span');s2.className='option-icon';s2.textContent='✗';s2.style.color='var(--danger)';el.appendChild(s2);}
+        });
+    });
+    return html;
+}
+
+function scSelect(i,label){
+    if(scAnswered[i])return;
+    scAnswers[i]=[label];
+    // Auto-submit
+    var q=scQuizQuestions[i];
+    scAnswered[i]=label===q.correctLabel?'correct':'wrong';
+    scRenderQuestion();
+}
+
+function scSubmit(){/* auto-submit on select, kept for compatibility */}
+
+function scPrev(){if(scIndex>0){scIndex--;scRenderQuestion();window.scrollTo({top:0,behavior:'smooth'});}}
+function scNext(){if(scIndex<scQuizQuestions.length-1){scIndex++;scRenderQuestion();window.scrollTo({top:0,behavior:'smooth'});}}
+function scJumpTo(i){scIndex=i;scRenderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+
+function scRenderAnswerCard(){
+    var html='';
+    scQuizQuestions.forEach(function(q,i){
+        var cls='unanswered';
+        if(scAnswered[i]==='correct')cls='correct';
+        else if(scAnswered[i]==='wrong')cls='wrong';
+        if(i===scIndex)cls+=' current';
+        html+='<div class="ac-cell '+cls+'" data-idx="'+i+'" onclick="scJumpTo('+i+')">'+(i+1)+'</div>';
+    });
+    document.getElementById('scAcGrid').innerHTML=html;
+    var answered=0;
+    Object.keys(scAnswered).forEach(function(){answered++;});
+    document.getElementById('scAcProgress').textContent=answered+'/'+scQuizQuestions.length;
+}
+
+function scFinish(){
+    var total=scQuizQuestions.length,correct=0,wrong=0;
+    Object.keys(scAnswered).forEach(function(i){if(scAnswered[i]==='correct')correct++;else wrong++;});
+    var unanswered=total-correct-wrong;
+    var score=total>0?Math.round((correct/total)*100):0;
+    document.getElementById('resultScore').textContent=score;
+    document.getElementById('resultScore').className='modal-score '+(score>=60?'pass':'fail');
+    document.getElementById('resultLabel').textContent=score>=60?'快捷键达人！':'继续加油！';
+    document.getElementById('resultCorrect').textContent=correct;
+    document.getElementById('resultWrong').textContent=wrong;
+    document.getElementById('resultUnanswered').textContent=unanswered;
+    document.getElementById('resultModal').classList.add('show');
+}
+
+function scReset(){
+    if(!confirm('确定重新开始？所有记录将被清除。'))return;
+    if(scFeedbackTimer){cancelAnimationFrame(scFeedbackTimer);scFeedbackTimer=null;}
+    scInitQuiz();
+}
+</script>
+
+<div style="position:relative;height:200px;overflow:hidden;margin-top:40px">
+    <img src="assets/bg2.jpg" style="width:100%;height:100%;object-fit:cover" alt="">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(59,111,168,0.3) 50%,var(--bg) 100%)"></div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2">
+        <div style="text-align:center">
+            <p style="font-size:14px;color:rgba(255,255,255,0.9);text-shadow:0 1px 8px rgba(0,0,0,0.4);margin-bottom:4px">25数媒PS期末复习题库</p>
+            <p style="font-size:12px;color:rgba(255,255,255,0.7);text-shadow:0 1px 6px rgba(0,0,0,0.3)">74道题 · 33个快捷键 · 祝考试顺利</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== Anti-Scraping & Protection =====
+// Disable right-click menu
+document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+
+// Block developer tools shortcuts and view-source/save
+document.addEventListener('keydown', function(e) {
+    // F12
+    if (e.keyCode === 123) { e.preventDefault(); return false; }
+    // Ctrl+U (view source), Ctrl+S (save), Ctrl+Shift+I/J/C (dev tools)
+    if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83 || e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+        if (e.shiftKey || e.keyCode === 85 || e.keyCode === 83) { e.preventDefault(); return false; }
+    }
+    // Ctrl+Shift+I/J/C
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+        e.preventDefault(); return false;
+    }
+});
+
+// Disable drag
+document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+
+// Detect devtools open - blur content (disabled on file:// protocol to avoid false positives)
+var devtoolsOpen = false;
+var isLocalFile = window.location.protocol === 'file:';
+if (!isLocalFile) {
+    var threshold = 200;
+    setInterval(function() {
+        var widthDiff = window.outerWidth - window.innerWidth > threshold;
+        var heightDiff = window.outerHeight - window.innerHeight > threshold;
+        if ((widthDiff && heightDiff) || (widthDiff && window.outerHeight - window.innerHeight > 50)) {
+            if (!devtoolsOpen) {
+                devtoolsOpen = true;
+                document.body.style.filter = 'blur(8px)';
+                document.body.style.pointerEvents = 'none';
+            }
+        } else {
+            if (devtoolsOpen) {
+                devtoolsOpen = false;
+                document.body.style.filter = '';
+                document.body.style.pointerEvents = '';
+            }
+        }
+    }, 1500);
+}
+
+// Clear console warning
+console.clear();
+console.log('%c_stop_', 'font-size:50px;color:red;font-weight:bold');
+console.log('%cThis is a private page. Unauthorized access is prohibited.', 'font-size:16px;color:#333');
+</script>
+</body>
+</html>

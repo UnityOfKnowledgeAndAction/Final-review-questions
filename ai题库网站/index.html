@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Illustrator矢量图形 题库 - 25数媒期末复习</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;-moz-user-select:text;user-select:text}
+:root{
+--bg:#faf9f7;--card:#ffffff;--text:#1a1a2e;--muted:#6b7280;
+--primary:#e8743b;--primary-dark:#c4592a;--primary-light:#fef3ee;
+--accent:#f9a825;--accent-light:#fef9e7;
+--success:#5b9a6e;--success-light:#edf5ef;
+--danger:#d4655a;--danger-light:#fcebe8;
+--warning:#e8a838;--warning-light:#fdf5e6;
+--border:#e8e0d8;--shadow:0 1px 3px rgba(100,70,30,0.08),0 1px 2px rgba(100,70,30,0.06);
+--shadow-lg:0 10px 25px rgba(100,70,30,0.1),0 4px 10px rgba(100,70,30,0.05);
+--radius:14px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+
+.hero-bg{position:relative;height:240px;overflow:hidden;background:linear-gradient(135deg,#e8743b,#f9a825,#ffb74d)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(232,116,59,0.3) 0%,rgba(249,168,37,0.4) 60%,var(--bg) 100%)}
+.hero-bg-text{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.hero-bg-text h1{font-size:32px;font-weight:800;color:white;text-shadow:0 2px 20px rgba(0,0,0,0.3);margin-bottom:8px}
+.hero-bg-text p{font-size:15px;color:rgba(255,255,255,0.9);text-shadow:0 1px 10px rgba(0,0,0,0.3)}
+
+.header{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.header-inner{max-width:900px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--primary-dark)}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:800}
+.home-link{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:13px;font-weight:600;transition:all 0.2s}
+.home-link:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-light)}
+.header-stats{display:flex;gap:20px;font-size:13px;color:var(--muted)}
+.header-stat strong{color:var(--primary-dark);font-size:16px}
+
+.tabs{max-width:900px;margin:0 auto;padding:20px 24px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:10px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:2px solid transparent;background:var(--card);color:var(--muted);transition:all 0.2s;box-shadow:var(--shadow)}
+.tab:hover{color:var(--primary-dark);border-color:var(--primary-light)}
+.tab.active{background:var(--primary);color:white;box-shadow:0 4px 12px rgba(232,116,59,0.3)}
+.tab .badge{display:inline-block;margin-left:4px;background:rgba(255,255,255,0.25);padding:1px 7px;border-radius:8px;font-size:11px}
+.tab:not(.active) .badge{background:var(--primary-light);color:var(--primary-dark)}
+
+.main{max-width:900px;margin:0 auto;padding:20px 24px 60px}
+.panel{display:none}
+.panel.active{display:block;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.progress-bar{background:var(--card);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px}
+.progress-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:4px;transition:width 0.4s cubic-bezier(0.16,1,0.3,1);width:0%}
+.progress-text{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+.q-card{background:var(--card);border-radius:var(--radius);padding:28px 24px;margin-bottom:16px;box-shadow:var(--shadow);animation:fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.q-num{font-size:13px;font-weight:700;color:var(--primary-dark);background:var(--primary-light);padding:3px 12px;border-radius:8px}
+.q-type-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:8px}
+.q-type-tag.multiple{background:var(--warning-light);color:var(--warning)}
+.q-type-tag.short{background:#ede9fe;color:#7c3aed}
+.q-text{font-size:16px;line-height:1.7;margin-bottom:20px;font-weight:500}
+
+.options{display:flex;flex-direction:column;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:2px solid var(--border);border-radius:12px;cursor:pointer;transition:all 0.2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.option:not(.disabled):hover{border-color:var(--primary);background:var(--primary-light);transform:translateX(4px)}
+.option-label{width:32px;height:32px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;transition:all 0.2s;color:var(--muted)}
+.option:not(.disabled):hover .option-label{background:var(--primary);color:white}
+.option.selected{border-color:var(--primary);background:var(--primary-light)}
+.option.selected .option-label{background:var(--primary);color:white}
+.option.correct{border-color:var(--success);background:var(--success-light)}
+.option.correct .option-label{background:var(--success);color:white}
+.option.wrong{border-color:var(--danger);background:var(--danger-light)}
+.option.wrong .option-label{background:var(--danger);color:white}
+.option.disabled{cursor:default}
+.option-text{flex:1;font-size:15px;line-height:1.5;padding-top:5px}
+
+.feedback{margin-top:16px;padding:16px;border-radius:12px;animation:pop 0.4s cubic-bezier(0.16,1,0.3,1)}
+@keyframes pop{0%{transform:scale(0.95);opacity:0}50%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+.feedback.correct{background:var(--success-light);border:1px solid var(--success)}
+.feedback.wrong{background:var(--danger-light);border:1px solid var(--danger)}
+.feedback-title{font-weight:700;font-size:15px;margin-bottom:8px}
+.feedback.correct .feedback-title{color:var(--success)}
+.feedback.wrong .feedback-title{color:var(--danger)}
+.feedback-answer{font-size:14px;color:var(--text);margin-top:4px}
+.feedback-answer strong{color:var(--primary-dark)}
+.feedback-explain{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+.text-area{width:100%;min-height:120px;padding:14px;border:2px solid var(--border);border-radius:12px;font-size:14px;font-family:inherit;resize:vertical;transition:border 0.2s}
+.text-area:focus{outline:none;border-color:var(--primary)}
+.text-ref{margin-top:16px;padding:16px;background:var(--primary-light);border-radius:12px;border:1px solid var(--primary);max-height:0;overflow:hidden;opacity:0;transition:all 0.4s cubic-bezier(0.16,1,0.3,1)}
+.text-ref.show{max-height:600px;opacity:1;padding:16px}
+.text-ref-title{font-weight:700;color:var(--primary-dark);margin-bottom:8px;font-size:14px}
+.text-ref-content{font-size:14px;line-height:1.7;color:var(--text);white-space:pre-wrap}
+
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.nav-btns{display:flex;gap:10px}
+.btn{padding:10px 24px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:white;box-shadow:0 2px 8px rgba(232,116,59,0.3)}
+.btn-primary:not(:disabled):hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:not(:disabled):hover{border-color:var(--primary);color:var(--primary-dark)}
+.btn-success{background:var(--success);color:white}
+.btn-danger{background:var(--danger);color:white}
+.kbd-hints{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);justify-content:center;margin-top:14px}
+.kbd{display:inline-block;padding:2px 7px;background:var(--bg);border:1px solid var(--border);border-radius:5px;font-size:10px;font-weight:700;color:var(--primary-dark)}
+
+.ac-card{background:linear-gradient(135deg,rgba(255,255,255,0.95),rgba(255,250,245,0.9));border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.ac-card h3{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text)}
+.ac-progress{font-size:12px;color:var(--muted);float:right;font-weight:400}
+.ac-groups{display:flex;gap:18px;flex-wrap:wrap}
+.ac-group{flex-shrink:0}
+.ac-group-title{font-size:12px;font-weight:700;color:var(--primary-dark);margin-bottom:8px;padding:3px 10px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ac-group-count{font-size:10px;font-weight:600;color:var(--muted)}
+.ac-grid{display:grid;grid-template-columns:repeat(5,34px);gap:5px}
+.ac-cell{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.15s;border:2px solid var(--border);background:var(--card);color:var(--muted)}
+.ac-cell:hover{transform:scale(1.15);z-index:5}
+.ac-cell.unanswered{background:var(--bg);color:var(--muted)}
+.ac-cell.correct{background:var(--success-light);border-color:var(--success);color:var(--success)}
+.ac-cell.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger)}
+.ac-cell.current{border-color:var(--primary);border-width:3px}
+
+.sc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.sc-tab{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:var(--card);border:1px solid var(--border);color:var(--muted);transition:all 0.2s}
+.sc-tab:hover{border-color:var(--primary)}
+.sc-tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sc-card{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow);transition:all 0.2s}
+.sc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.sc-cat{font-size:11px;font-weight:600;color:var(--primary-dark);background:var(--primary-light);padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.sc-name{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.sc-keys{display:flex;gap:4px;flex-wrap:wrap}
+.sc-key{padding:4px 10px;background:var(--bg);border:1px solid var(--border);border-bottom:2px solid var(--border);border-radius:6px;font-size:12px;font-weight:700;color:var(--primary-dark);font-family:monospace}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px);z-index:200;justify-content:center;align-items:center}
+.modal.show{display:flex}
+.modal-box{background:var(--card);border-radius:20px;padding:40px 32px;max-width:400px;width:90%;text-align:center;animation:modalIn 0.35s cubic-bezier(0.16,1,0.3,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+.modal-score{font-size:64px;font-weight:800;margin-bottom:8px}
+.modal-score.pass{color:var(--success)}
+.modal-score.fail{color:var(--danger)}
+.modal-label{font-size:18px;font-weight:700;margin-bottom:24px;color:var(--text)}
+.modal-stats{display:flex;justify-content:center;gap:24px;margin-bottom:28px}
+.modal-stat .num{font-size:24px;font-weight:800}
+.modal-stat .lbl{font-size:12px;color:var(--muted)}
+.modal-actions{display:flex;gap:12px;justify-content:center}
+
+/* Tablet (601px - 900px) */
+@media(max-width:900px) and (min-width:601px){
+.main{max-width:100%;padding:16px 20px 40px}
+.q-text{font-size:15px}
+}
+
+/* Mobile (<=600px) */
+@media(max-width:600px){
+.header-inner{padding:10px 14px}
+.logo{font-size:15px;gap:8px}
+.logo-icon{width:32px;height:32px;font-size:14px}
+.home-link{padding:6px 12px;font-size:12px}
+.header-stats{display:none}
+.tabs{padding:10px 14px 0;gap:6px}
+.tab{padding:8px 12px;font-size:13px}
+.main{padding:12px 14px 40px}
+.q-card{padding:18px 14px}
+.q-text{font-size:15px;line-height:1.6}
+.option{padding:12px 12px;gap:10px}
+.option-label{width:28px;height:28px;font-size:13px}
+.option-text{font-size:14px;line-height:1.5}
+.kbd-hints{display:none}
+.ac-grid{grid-template-columns:repeat(5,30px)}
+.ac-cell{width:30px;height:30px;font-size:11px}
+.sc-grid{grid-template-columns:1fr 1fr}
+.btn{padding:9px 18px;font-size:13px}
+.nav{gap:8px}
+.nav-btns{gap:8px}
+.feedback{padding:14px;font-size:13px}
+.text-area{font-size:14px;padding:12px}
+}
+
+/* Small mobile (<=380px) */
+@media(max-width:380px){
+.header-inner{padding:8px 10px}
+.logo{font-size:13px}
+.logo-icon{width:28px;height:28px;font-size:12px}
+.home-link{padding:5px 10px;font-size:11px}
+.main{padding:10px 10px 30px}
+.q-card{padding:16px 10px}
+.q-text{font-size:14px}
+.option{padding:10px 10px}
+.option-label{width:26px;height:26px;font-size:12px}
+.option-text{font-size:13px}
+.tab{font-size:12px;padding:6px 10px}
+.btn{padding:8px 14px;font-size:12px}
+.ac-grid{grid-template-columns:repeat(5,28px)}
+.ac-cell{width:28px;height:28px;font-size:10px}
+}
+
+@media (max-width: 768px) {
+    * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    body, .hero-bg, .ac-card { background-image: none !important; background: #faf9f7 !important; }
+    .hero-bg { background: linear-gradient(135deg, #e8743b, #f9a825) !important; }
+    .option, .nav-btn, .ac-cell, .chapter-card, .feature, .btn, .focus-card,
+    .q-card, .feedback, .result-card, .score-circle, .score-number {
+        animation: none !important; transform: none !important;
+    }
+    .option { transition: none !important; }
+    .q-card, .container, .card { box-shadow: 0 1px 4px rgba(0,0,0,0.08) !important; }
+    body { -webkit-overflow-scrolling: touch; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-icon">Ai</div>
+            <span>Illustrator 题库</span>
+        </div>
+        <a href="../index.html" class="home-link">← 回到首页</a>
+        <div class="header-stats">
+            <div class="header-stat"><strong>15</strong> 题目</div>
+        </div>
+    </div>
+</div>
+
+<div class="tabs">
+    <div class="tab active" data-tab="quiz" onclick="switchTab('quiz')">答题 <span class="badge">15</span></div>
+</div>
+
+<div class="main">
+    <div class="panel active" id="panelQuiz">
+        <div class="progress-bar">
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-text" id="progressText">0 / 15</div>
+        </div>
+        <div id="questionArea"></div>
+        <div class="nav">
+            <div class="nav-btns">
+                <button class="btn btn-secondary" id="btnPrev" onclick="prevQuestion()">← 上一题</button>
+                <button class="btn btn-secondary" id="btnNext" onclick="nextQuestion()">下一题 →</button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn btn-primary" id="btnSubmit" onclick="submitAnswer()">提交答案</button>
+                <button class="btn btn-success" id="btnResult" onclick="showResult()">查看成绩</button>
+                <button class="btn btn-danger" id="btnReset" onclick="resetQuiz()">重新开始</button>
+            </div>
+        </div>
+        <div class="kbd-hints">
+            <span><span class="kbd">A-D</span> 选择选项</span>
+            <span><span class="kbd">←</span> <span class="kbd">→</span> 切换题目</span>
+            <span><span class="kbd">Enter</span> 提交</span>
+        </div>
+
+        <div style="margin-top:24px">
+            <div class="ac-card">
+                <h3>答题卡 <span class="ac-progress" id="acProgress">0/15</span></h3>
+                <div class="ac-groups" id="acGroups"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel" id="panelShortcuts"></div>
+</div>
+
+<div class="modal" id="resultModal">
+    <div class="modal-box">
+        <div class="modal-score" id="modalScore">0</div>
+        <div class="modal-label" id="modalLabel">完成！</div>
+        <div class="modal-stats">
+            <div class="modal-stat"><div class="num" style="color:var(--success)" id="modalCorrect">0</div><div class="lbl">正确</div></div>
+            <div class="modal-stat"><div class="num" style="color:var(--danger)" id="modalWrong">0</div><div class="lbl">错误</div></div>
+            <div class="modal-stat"><div class="num" style="color:var(--muted)" id="modalUnanswered">0</div><div class="lbl">未答</div></div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+            <button class="btn btn-danger" onclick="resetQuiz()">重新开始</button>
+        </div>
+    </div>
+</div>
+
+<script>
+var QUESTIONS = [{"id": 1, "type": "multiple", "question": "关于illustrator中矢量图形的特性，下列说法正确的是哪些？", "options": [{"label": "A", "text": "矢量图形是基于数学公式和几何特性计算出来的"}, {"label": "B", "text": "矢量图形在无限放大后会出现明显的边缘模糊和马赛克现象"}, {"label": "C", "text": "矢量图形非常适合用于企业Logo设计、图标绘制和字体设计"}, {"label": "D", "text": "矢量图形的清晰度完全不受分辨率影响"}], "correctLabel": "ACD", "explain": "B选项错误，矢量图放大不会模糊，这是位图的特性。"}, {"id": 2, "type": "multiple", "question": "在illustrator中进行对象选择时，下列关于选择工具的描述正确的是？", "options": [{"label": "A", "text": "使用“选择工具”可以选中整个对象或整个编组"}, {"label": "B", "text": "使用“直接选择工具”可以选中并移动路径上的单个或多个“锚点”"}, {"label": "C", "text": "使用“魔棒工具”可以快速选中画板上具有相同填充颜色或描边粗细的对象"}, {"label": "D", "text": "“套索工具”只能用于选择直线路径，无法框选不规则区域内的锚点"}], "correctLabel": "ABC", "explain": "D选项错误，套索工具可以框选不规则区域内的锚点。"}, {"id": 3, "type": "multiple", "question": "钢笔工具是AI中最强大的绘图工具之一，关于它的使用技巧，正确的是？", "options": [{"label": "A", "text": "单击鼠标左键，可以创建直线路径的“角点”"}, {"label": "B", "text": "在画板上单击并按住鼠标左键拖动，可以拉出方向线并创建平滑曲线的“平滑点”"}, {"label": "C", "text": "在绘制过程中，按住Alt键可以将光标临时切换为“转换锚点工具”"}, {"label": "D", "text": "钢笔工具只能绘制闭合的形状，不能绘制两端不相连的开放路径"}], "correctLabel": "ABC", "explain": "D选项错误，钢笔工具可以绘制开放路径。"}, {"id": 4, "type": "multiple", "question": "关于Illustrator中的“剪切蒙版”功能，以下描述正确的是？", "options": [{"label": "A", "text": "充当“蒙版”的形状对象，在图层层级上必须位于被遮挡（被剪切）对象的上方"}, {"label": "B", "text": "创建剪切蒙版的常用快捷键是Ctrl+7"}, {"label": "C", "text": "可以将多张不同的图片和复杂的矢量图形同时放入同一个形状的剪切蒙版中"}, {"label": "D", "text": "建立剪切蒙版后，超出蒙版范围的图像部分会被永久删除，无法找回"}], "correctLabel": "ABC", "explain": "D选项错误，建立剪切蒙版后，超出部分只是被隐藏，并未删除，释放蒙版即可找回。"}, {"id": 5, "type": "multiple", "question": "“形状生成器工具”(Shift+M)是一个非常高效的图形拼接和剔除工具，使用它时需要注意哪些？", "options": [{"label": "A", "text": "在使用该工具前，必须先用选择工具框选所有需要参与生成的重叠图形"}, {"label": "B", "text": "选中对象后，直接在相邻的重叠区域之间拖拽鼠标，可以将它们合并为一个形状"}, {"label": "C", "text": "按住Alt键的同时点击或拖拽，可以减去不需要的形状部分"}, {"label": "D", "text": "它是一种画笔工具，可以直接在空白画布上凭空画出复杂的图案"}], "correctLabel": "ABC", "explain": "D选项错误，形状生成器工具不能在空白画布上凭空绘画，必须基于已有图形。"}, {"id": 6, "type": "multiple", "question": "关于Illustrator的色彩模式与输出，下列说法正确的是哪些？", "options": [{"label": "A", "text": "针对准备送去印刷厂排版印刷的文档，新建时应将色彩模式设置为CMYK模式"}, {"label": "B", "text": "针对网页设计、UI界面或屏幕显示的文档，新建时应将色彩模式设置为RGB模式"}, {"label": "C", "text": "无论在什么色彩模式下工作，导出的JPEG图片在手机上看都不会出现任何色差"}, {"label": "D", "text": "在设计现代UI图标时，前端开发工程师通常会要求设计师导出SVG格式，以保证在Web端无损缩放"}], "correctLabel": "ABD", "explain": "不同设备屏幕存在色差，且色彩模式转换（如CMYK导出RGB）会导致颜色偏差。"}, {"id": 7, "type": "multiple", "question": "在Illustrator中使用“钢笔工具”及相关锚点编辑工具时，以下操作描述正确的是？", "options": [{"label": "A", "text": "使用“转换锚点工具”点击一个带有弧度的“平滑点”，可以将其瞬间转换为没有方向线的锐利“角点”"}, {"label": "B", "text": "使用“直接选择工具”可以框选或点选路径上的特定锚点，并单独移动它的位置"}, {"label": "C", "text": "在使用钢笔工具绘制的过程中，按住Shift键可以强制绘制出水平、垂直或精确45度角的直线"}, {"label": "D", "text": "矢量图形的路径一旦闭合，就形成了一个整体，永远无法再用“剪刀工具”将其剪断"}], "correctLabel": "ABC", "explain": "D选项错误，闭合路径可以使用剪刀工具剪断。"}, {"id": 8, "type": "multiple", "question": "“外观”面板是Illustrator中极为强大的高级特性，关于该面板的功能，以下说法正确的是？", "options": [{"label": "A", "text": "通过外观面板，可以为一个普通的矢量矩形同时添加3个不同的描边和2个不同的填充颜色"}, {"label": "B", "text": "在外观面板中添加的“效果”是破坏性的，一旦添加就无法再修改参数"}, {"label": "C", "text": "可以将某个对象复杂且调整好的外观属性保存为“图形样式”，以便一键应用到其他对象上"}, {"label": "D", "text": "在外观面板中，用户可以像调整图层一样，上下拖拽填充和描边的项目，来改变它们相互遮挡的层级关系"}], "correctLabel": "ACD", "explain": "B选项错误，外观面板中的效果是非破坏性的，随时可以修改参数。"}, {"id": 9, "type": "multiple", "question": "关于Illustrator中“图层”与“画板”的管理，下列说法正确的是？", "options": [{"label": "A", "text": "点击图层面板中的“锁头”图标锁定某个图层后，该图层上的所有对象将无法被选中、移动或编辑"}, {"label": "B", "text": "在AI中，同一个图层上的不同对象，可以分别放置在多个不同的画板上"}, {"label": "C", "text": "如果在图层面板中将某个图层隐藏，在直接导出图片或打印时，该隐藏图层上的内容依然会被强制输出"}, {"label": "D", "text": "双击工具箱中的“画板工具”图标，可以呼出画板选项对话框，从而精确输入并修改当前画板的宽和高"}], "correctLabel": "ABD", "explain": "C选项错误，隐藏图层在打印或导出时默认不会输出。"}, {"id": 10, "type": "multiple", "question": "在Illustrator中进行文字排版时，以下哪些特性和操作是支持且正确的？", "options": [{"label": "A", "text": "对文字执行“创建轮廓”后，文字的字体、字距等文本属性将被永久破坏，变为普通的矢量图形"}, {"label": "B", "text": "使用“文字工具”在画板上拖拽出一个矩形框后输入的文字称为“区域文字”，它会自动根据文本框的边界进行折行"}, {"label": "C", "text": "可以使用“路径文字工具”点击任意的开放线条或闭合图形，让文字严格沿着该路径的走向进行弯曲排列"}, {"label": "D", "text": "Illustrator的文字转曲功能仅支持英文字母，遇到中文字体时无法执行“创建轮廓”"}], "correctLabel": "ABC", "explain": "D选项错误，创建轮廓（转曲）功能支持中文和英文。"}, {"id": 11, "type": "short", "question": "请简述宋体和黑体在视觉字形特征上的核心区别，并说明它们各自最适合的传统应用场景。", "answer": "核心区别：\n宋体：笔画有粗细对比，横细竖粗，笔画末端有装饰角（衬脚/字脚），字形端庄典雅。\n黑体：笔画粗细均匀，没有装饰角，字形方正厚实，视觉上简洁有力。\n\n传统应用场景：\n宋体：最适合书籍、报纸、杂志等长篇正文阅读，因为其衬脚有助于视线水平移动，阅读舒适度高。\n黑体：最适合标题、海报、标语以及屏幕显示，因其字形醒目、视觉冲击力强，在远处或小尺寸屏幕上辨识度高。"}, {"id": 12, "type": "short", "question": "假设你正在为两个不同的品牌设计包装和宣传物料：一个是“历史悠久的高端中国茶品牌”，另一个是“主打高效办公的人工智能软件”，你会分别以宋体还是黑体为核心视觉字体？请说明选择理由。", "answer": "历史悠久的高端中国茶品牌——宋体：\n理由：宋体具有浓厚的文化底蕴和历史感，其优雅的笔画特征能传达出茶叶的传统工艺、人文气息和高端品质，符合品牌“历史悠久”的定位。\n\n主打高效办公的人工智能软件——黑体：\n理由：黑体简洁、现代、理性的造型符合科技行业的极简美学。它没有多余的装饰，象征着高效、直接和未来感，非常契合AI软件高效办公的产品属性。"}, {"id": 13, "type": "short", "question": "从排版学的角度分析，为什么在密集的纸质书长篇正文阅读中，全篇使用黑体容易让人感到压抑和疲劳，而宋体却能让人顺畅阅读？", "answer": "黑体笔画粗细一致且较粗，在密集排列时，字面呈现大面积的黑色块面，视觉比重大，缺乏呼吸感，容易造成视觉上的压抑和疲劳。\n\n宋体横细竖粗，笔画间留有较多的空白（“布白”均匀），整体灰度适中，视觉上轻盈透气。其笔画末端的衬脚构成了字的骨架引导线，有助于视线在行间平稳移动，从而提高阅读的流畅度和持久性。"}, {"id": 14, "type": "short", "question": "简述“矢量图”与位图的本质区别，并说明Illustrator作为一款矢量图形软件，在实际数字媒体设计工作中有哪些不可替代的核心优势？", "answer": "本质区别：\n矢量图：由数学公式（点、线、曲线）定义，记录的是图形的几何形状和颜色属性。\n位图：由像素点矩阵组成，记录的是每个像素点的颜色信息。\n\nIllustrator的核心优势：\n1. 无限缩放：无论放大多少倍，边缘永远清晰平滑，适合Logo、图标等需要多尺寸应用的场景。\n2. 文件体积小：简单图形的文件体积通常比同效果的位图小。\n3. 可编辑性强：路径和锚点可以随时修改，便于调整图形。\n4. 输出质量高：印刷输出线条精准，无锯齿。"}, {"id": 15, "type": "short", "question": "在Illustrator中，“路径查找器”面板的主要作用是什么？请简述该面板中“联集”和“减去顶层”这两个核心功能的操作效果。", "answer": "主要作用：用于将多个重叠或分离的形状对象通过布尔运算组合成新的复杂形状。\n\n联集：将所有选中的对象合并为一个单一的形状，轮廓融合，原本重叠的内部线条消失，颜色通常变为最底层对象的颜色。\n\n减去顶层：位于上层的对象形状会在下层对象形状上“挖”出一个洞，上层对象消失，保留下层对象被“镂空”后的剩余部分。"}];
+
+var SHORTCUTS = [
+    {cat:"工具",name:"选择工具",keys:["V"]},
+    {cat:"工具",name:"直接选择工具",keys:["A"]},
+    {cat:"工具",name:"钢笔工具",keys:["P"]},
+    {cat:"工具",name:"文字工具",keys:["T"]},
+    {cat:"工具",name:"画板工具",keys:["Shift+O"]},
+    {cat:"工具",name:"形状生成器",keys:["Shift+M"]},
+    {cat:"工具",name:"橡皮擦工具",keys:["Shift+E"]},
+    {cat:"编辑",name:"复制",keys:["Ctrl+C"]},
+    {cat:"编辑",name:"粘贴",keys:["Ctrl+V"]},
+    {cat:"编辑",name:"原位粘贴",keys:["Ctrl+Shift+V"]},
+    {cat:"编辑",name:"撤销",keys:["Ctrl+Z"]},
+    {cat:"编辑",name:"重做",keys:["Ctrl+Shift+Z"]},
+    {cat:"编辑",name:"编组",keys:["Ctrl+G"]},
+    {cat:"编辑",name:"取消编组",keys:["Ctrl+Shift+G"]},
+    {cat:"编辑",name:"锁定",keys:["Ctrl+2"]},
+    {cat:"编辑",name:"解锁全部",keys:["Ctrl+Alt+2"]},
+    {cat:"编辑",name:"隐藏",keys:["Ctrl+3"]},
+    {cat:"编辑",name:"显示全部",keys:["Ctrl+Alt+3"]},
+    {cat:"对象",name:"剪切蒙版",keys:["Ctrl+7"]},
+    {cat:"对象",name:"释放蒙版",keys:["Ctrl+Alt+7"]},
+    {cat:"对象",name:"创建轮廓（转曲）",keys:["Ctrl+Shift+O"]},
+    {cat:"视图",name:"放大",keys:["Ctrl++"]},
+    {cat:"视图",name:"缩小",keys:["Ctrl+-"]},
+    {cat:"视图",name:"适合窗口",keys:["Ctrl+0"]}
+];
+
+var currentIndex=0;
+var userAnswers={};
+var answeredStatus={};
+var textAnswers={};
+var revealedAnswers={};
+var feedbackTimer=null;
+
+function loadState(){
+    var vk='ai_quiz_version';
+    if(localStorage.getItem(vk)!=='1'){localStorage.removeItem('ai_quiz');localStorage.setItem(vk,'1');return;}
+    var s=localStorage.getItem('ai_quiz');
+    if(s){try{var d=JSON.parse(s);userAnswers=d.userAnswers||{};answeredStatus=d.answeredStatus||{};textAnswers=d.textAnswers||{};revealedAnswers=d.revealedAnswers||{};}catch(e){}}
+}
+
+function saveState(){
+    localStorage.setItem('ai_quiz',JSON.stringify({userAnswers:userAnswers,answeredStatus:answeredStatus,textAnswers:textAnswers,revealedAnswers:revealedAnswers}));
+}
+
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function renderQuestion(){
+    var q=QUESTIONS[currentIndex];
+    var html='<div class="q-card">';
+    html+='<div class="q-meta"><span class="q-num">第 '+(currentIndex+1)+' 题</span>';
+    var typeLabels={multiple:'多选题',short:'简答题'};
+    html+='<span class="q-type-tag '+q.type+'">'+(typeLabels[q.type]||q.type)+'</span>';
+    html+='</div>';
+    html+='<div class="q-text">'+escapeHtml(q.question)+'</div>';
+    
+    if(q.type==='multiple'){
+        html+='<div class="options">';
+        q.options.forEach(function(opt,i){
+            html+='<div class="option" data-label="'+opt.label+'" onclick="selectOption(\''+opt.label+'\')" style="animation-delay:'+(0.05*i)+'s">';
+            html+='<div class="option-label">'+opt.label+'</div>';
+            html+='<div class="option-text">'+escapeHtml(opt.text)+'</div>';
+            html+='</div>';
+        });
+        html+='</div>';
+    } else if(q.type==='short'){
+        html+='<textarea class="text-area" id="textAnswer" placeholder="请在此输入你的答案..." oninput="saveTextAnswer()">'+escapeHtml(textAnswers[currentIndex]||'')+'</textarea>';
+        html+='<button class="btn btn-secondary" style="margin-top:12px" onclick="toggleReference()">'+(revealedAnswers[currentIndex]?'隐藏参考答案':'查看参考答案')+'</button>';
+        html+='<div class="text-ref '+(revealedAnswers[currentIndex]?'show':'')+'" id="textRef">';
+        html+='<div class="text-ref-title">参考答案</div>';
+        html+='<div class="text-ref-content">'+escapeHtml(q.answer)+'</div>';
+        html+='</div>';
+    }
+    
+    if(answeredStatus[currentIndex]&&q.type==='multiple'){
+        renderFeedback(q);
+    }
+    
+    html+='</div>';
+    document.getElementById('questionArea').innerHTML=html;
+    
+    if(q.type==='multiple'&&answeredStatus[currentIndex]){
+        applyFeedback(q);
+    }
+    
+    updateProgress();
+    updateNavButtons();
+    renderAnswerCard();
+}
+
+function selectOption(label){
+    if(answeredStatus[currentIndex])return;
+    var q=QUESTIONS[currentIndex];
+    if(q.type==='multiple'){
+        if(!userAnswers[currentIndex])userAnswers[currentIndex]=[];
+        var idx=userAnswers[currentIndex].indexOf(label);
+        if(idx>-1){userAnswers[currentIndex].splice(idx,1);}
+        else{userAnswers[currentIndex].push(label);userAnswers[currentIndex].sort();}
+        var els=document.querySelectorAll('.option');
+        els.forEach(function(el){
+            if(userAnswers[currentIndex].indexOf(el.dataset.label)>-1)el.classList.add('selected');
+            else el.classList.remove('selected');
+        });
+        updateNavButtons();
+    }
+    saveState();
+}
+
+function submitAnswer(){
+    var q=QUESTIONS[currentIndex];
+    if(q.type==='multiple'){
+        if(!userAnswers[currentIndex]||userAnswers[currentIndex].length===0){return;}
+        var userStr=userAnswers[currentIndex].join('');
+        var correctStr=q.correctLabel;
+        answeredStatus[currentIndex]=(userStr===correctStr);
+        saveState();
+        applyFeedback(q);
+        renderFeedback(q);
+        updateNavButtons();
+        var answeredCount=Object.keys(answeredStatus).filter(function(k){return answeredStatus[k]!==undefined&&answeredStatus[k]!==null;}).length;
+        if(answeredCount===QUESTIONS.length){
+            setTimeout(function(){showResult();},800);
+        }
+    } else if(q.type==='short'){
+        saveTextAnswer();
+        revealedAnswers[currentIndex]=true;
+        document.getElementById('textRef').classList.add('show');
+        saveState();
+        renderQuestion();
+    }
+}
+
+function applyFeedback(q){
+    var els=document.querySelectorAll('.option');
+    els.forEach(function(el){
+        el.classList.add('disabled');
+        el.onclick=null;
+        var label=el.dataset.label;
+        if(correctLabelContains(q.correctLabel,label))el.classList.add('correct');
+        else if(userAnswers[currentIndex]&&userAnswers[currentIndex].indexOf(label)>-1)el.classList.add('wrong');
+    });
+}
+
+function correctLabelContains(correct,label){
+    return correct.indexOf(label)>-1;
+}
+
+function renderFeedback(q){
+    var existing=document.querySelector('.feedback');
+    if(existing)existing.remove();
+    var correct=answeredStatus[currentIndex];
+    var fb=document.createElement('div');
+    fb.className='feedback '+(correct?'correct':'wrong');
+    var html='<div class="feedback-title">'+(correct?'✓ 回答正确':'✗ 回答错误')+'</div>';
+    html+='<div class="feedback-answer">正确答案：<strong>'+q.correctLabel+'</strong></div>';
+    if(q.explain)html+='<div class="feedback-explain">'+escapeHtml(q.explain)+'</div>';
+    fb.innerHTML=html;
+    var card=document.querySelector('.q-card');
+    if(card)card.appendChild(fb);
+}
+
+function saveTextAnswer(){
+    var ta=document.getElementById('textAnswer');
+    if(ta)textAnswers[currentIndex]=ta.value;
+    saveState();
+}
+
+function toggleReference(){
+    revealedAnswers[currentIndex]=!revealedAnswers[currentIndex];
+    saveState();
+    renderQuestion();
+}
+
+function nextQuestion(){if(currentIndex<QUESTIONS.length-1){currentIndex++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}}
+function prevQuestion(){if(currentIndex>0){currentIndex--;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}}
+
+function jumpTo(i){currentIndex=i;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderAnswerCard(){
+    var groups={};
+    var order=['multiple','short'];
+    var labels={multiple:'多选',short:'简答'};
+    QUESTIONS.forEach(function(q,i){if(!groups[q.type])groups[q.type]=[];groups[q.type].push({q:q,index:i});});
+    var html='';
+    order.forEach(function(type){
+        if(!groups[type])return;
+        var items=groups[type];
+        html+='<div class="ac-group">';
+        html+='<div class="ac-group-title">'+labels[type]+' <span class="ac-group-count">'+items.length+'</span></div>';
+        html+='<div class="ac-grid">';
+        items.forEach(function(item){
+            var i=item.index;
+            var cls='unanswered';
+            if(item.q.type==='short'){
+                if(revealedAnswers[i])cls='correct';
+                else if(textAnswers[i]&&textAnswers[i].trim())cls='correct';
+            } else {
+                if(answeredStatus[i]===true)cls='correct';
+                else if(answeredStatus[i]===false)cls='wrong';
+            }
+            if(i===currentIndex)cls+=' current';
+            html+='<div class="ac-cell '+cls+'" data-idx="'+i+'">'+(i+1)+'</div>';
+        });
+        html+='</div></div>';
+    });
+    document.getElementById('acGroups').innerHTML=html;
+    document.querySelectorAll('.ac-cell').forEach(function(cell){
+        cell.addEventListener('click',function(){jumpTo(parseInt(cell.getAttribute('data-idx')));});
+    });
+    var answered=0;
+    QUESTIONS.forEach(function(q,i){
+        if(q.type==='short'){if(revealedAnswers[i]||(textAnswers[i]&&textAnswers[i].trim()))answered++;}
+        else{if(answeredStatus[i]!==undefined&&answeredStatus[i]!==null)answered++;}
+    });
+    document.getElementById('acProgress').textContent=answered+'/'+QUESTIONS.length;
+}
+
+function updateProgress(){
+    var answered=Object.keys(answeredStatus).length;
+    var total=QUESTIONS.length;
+    var pct=(answered/total)*100;
+    document.getElementById('progressFill').style.width=pct+'%';
+    document.getElementById('progressText').textContent=answered+' / '+total;
+}
+
+function updateNavButtons(){
+    document.getElementById('btnPrev').disabled=currentIndex===0;
+    document.getElementById('btnNext').disabled=currentIndex===QUESTIONS.length-1;
+    var q=QUESTIONS[currentIndex];
+    if(q.type==='multiple'){
+        var hasSelected=userAnswers[currentIndex]&&userAnswers[currentIndex].length>0;
+        var isAnswered=answeredStatus[currentIndex]!==undefined&&answeredStatus[currentIndex]!==null;
+        document.getElementById('btnSubmit').disabled=!hasSelected||isAnswered;
+        document.getElementById('btnSubmit').textContent=isAnswered?'已提交':'提交答案';
+    } else {
+        document.getElementById('btnSubmit').disabled=false;
+        document.getElementById('btnSubmit').textContent=revealedAnswers[currentIndex]?'已查看答案':'查看参考答案';
+    }
+    var answeredCount=Object.keys(answeredStatus).filter(function(k){return answeredStatus[k]!==undefined&&answeredStatus[k]!==null;}).length;
+    document.getElementById('btnResult').disabled=answeredCount===0;
+}
+
+function showResult(){
+    var total=QUESTIONS.length;
+    var answeredCount=Object.keys(answeredStatus).filter(function(k){return answeredStatus[k]!==undefined&&answeredStatus[k]!==null;}).length;
+    var correctCount=Object.keys(answeredStatus).filter(function(k){return answeredStatus[k]===true;}).length;
+    var wrongCount=Object.keys(answeredStatus).filter(function(k){return answeredStatus[k]===false;}).length;
+    var unanswered=total-answeredCount;
+    var score=Math.round((correctCount/total)*100);
+    
+    document.getElementById('modalScore').textContent=score;
+    document.getElementById('modalScore').className='modal-score '+(score>=60?'pass':'fail');
+    document.getElementById('modalLabel').textContent=score>=60?'恭喜通过！':'继续加油！';
+    document.getElementById('modalCorrect').textContent=correctCount;
+    document.getElementById('modalWrong').textContent=wrongCount;
+    document.getElementById('modalUnanswered').textContent=unanswered;
+    document.getElementById('resultModal').classList.add('show');
+}
+
+function switchTab(tab){
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+    document.querySelector('.tab[data-tab="'+tab+'"]').classList.add('active');
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+    document.getElementById('panel'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
+    if(tab==='shortcuts')renderShortcuts();
+}
+
+function renderShortcuts(){
+    var cats={};
+    SHORTCUTS.forEach(function(sc){
+        if(!cats[sc.cat])cats[sc.cat]=[];
+        cats[sc.cat].push(sc);
+    });
+    var html='<div class="sc-tabs">';
+    Object.keys(cats).forEach(function(cat,i){
+        html+='<div class="sc-tab'+(i===0?' active':'')+'" onclick="filterShortcuts(\''+cat+'\')">'+cat+'</div>';
+    });
+    html+='</div>';
+    html+='<div class="sc-grid" id="scGrid">';
+    SHORTCUTS.forEach(function(sc){
+        html+='<div class="sc-card" data-cat="'+sc.cat+'">';
+        html+='<div class="sc-cat">'+sc.cat+'</div>';
+        html+='<div class="sc-name">'+escapeHtml(sc.name)+'</div>';
+        html+='<div class="sc-keys">';
+        sc.keys.forEach(function(k){html+='<span class="sc-key">'+escapeHtml(k)+'</span>';});
+        html+='</div></div>';
+    });
+    html+='</div>';
+    document.getElementById('panelShortcuts').innerHTML=html;
+}
+
+function filterShortcuts(cat){
+    document.querySelectorAll('.sc-tab').forEach(function(t){t.classList.remove('active');});
+    event.target.classList.add('active');
+    document.querySelectorAll('.sc-card').forEach(function(c){
+        c.style.display=(c.dataset.cat===cat?'block':'none');
+    });
+}
+
+function resetQuiz(){
+    if(!confirm('确定要重新开始吗？所有答题记录将被清除。'))return;
+    if(feedbackTimer){clearTimeout(feedbackTimer);feedbackTimer=null;}
+    userAnswers={};answeredStatus={};textAnswers={};revealedAnswers={};
+    saveState();
+    closeModal();
+    renderQuestion();
+}
+
+function closeModal(){document.getElementById('resultModal').classList.remove('show');}
+
+document.addEventListener('keydown',function(e){
+    if(document.querySelector('.modal.show'))return;
+    var q=QUESTIONS[currentIndex];
+    if(e.key==='ArrowLeft'){prevQuestion();}
+    else if(e.key==='ArrowRight'){nextQuestion();}
+    else if(e.key==='Enter'){
+        if(!document.getElementById('btnSubmit').disabled)submitAnswer();
+    }
+    else if(q&&q.type==='multiple'&&!answeredStatus[currentIndex]){
+        var key=e.key.toUpperCase();
+        if(['A','B','C','D'].indexOf(key)>-1){selectOption(key);}
+    }
+});
+
+loadState();
+renderQuestion();
+</script>
+</body>
+</html>
